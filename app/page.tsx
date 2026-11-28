@@ -44,7 +44,7 @@ const navigation = [
   { label: "Research", href: "#research" },
   { label: "Data & Methods", href: "#data" },
   { label: "About", href: "/about" },
-  { Label: "Investigations", href: "/investigations" },
+  { label: "Investigations", href: "/investigations" },
 ];
 
 function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
@@ -168,7 +168,7 @@ export default function Home() {
       </section>
 
       {/* Featured projects */}
-      <section id="projects" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+      <section id="projects" className="scroll-mt-24 px-5 py-20 pb-3 sm:px-8 sm:py-28 sm:pb-4">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
