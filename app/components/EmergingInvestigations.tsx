@@ -10,7 +10,7 @@ const previews = [
     id: "cost-of-going-green",
     category: "Energy & Buildings",
     title: "The Cost of Going Green",
-    question: "Can Berkeley's buildings decarbonize affordably?",
+    question: "How have San Francisco's building emissions changed since 2010 and what would further reduction cost?",
     icon: "buildings",
     accent: "#E0B77B",
   },

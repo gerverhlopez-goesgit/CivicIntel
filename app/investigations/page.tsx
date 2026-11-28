@@ -37,18 +37,19 @@ const investigations: Investigation[] = [
     category: "Energy & Buildings",
     disciplines: "Economics + Engineering",
     title: "The Cost of Going Green",
-    question: "Can Berkeley's buildings decarbonize affordably?",
+    question: "How have San Francisco's building emissions changed since 2010 and what would further reduction cost?",
     summary:
-      "Explore how building electrification, energy efficiency, utility costs, and public policy interact—and how technical constraints shape the economics of reducing emissions.",
-    methods: ["Economic Analysis", "Policy Evaluation", "Engineering Assessment", "Emissions Modeling"],
+      "A historical analysis of San Francsco's building energy use, emissions, and climate policies from 2010 to 2026, combined with economic and engineering assessments of future building electrification.",
+    methods: ["Historical Data Analysis", "Environmental Economics", "Engineering Assessment", "Policy Evaluation"],
     status: "Proposed",
     accent: "#D8B075",
-    outline: [
-      "Compare representative building types and baseline energy use.",
-      "Model retrofit scenarios using transparent efficiency and emissions assumptions.",
-      "Evaluate costs, incentives, annual savings, and distributional tradeoffs.",
-    ],
-    proposedOutput: "An interactive retrofit comparison and a reproducible research brief.",
+outline: [
+  "Analyze citywide emissions trends since 2010 and building-level energy performance from the earliest available reporting years.",
+  "Examine policy changes, energy-efficiency trends, reporting gaps, and the effects of changing building occupancy.",
+  "Model electrification scenarios using engineering assumptions, utility prices, installation costs, and financial incentives.",
+  "Evaluate lifecycle costs, emissions reductions, and affordability under different policy and technology scenarios.",
+],
+    proposedOutput: "A historical building-energy dashboard, interactive retrofit cost model, and reproducible research brief.",
   },
   {
     id: "hidden-footprint-of-sugar",
