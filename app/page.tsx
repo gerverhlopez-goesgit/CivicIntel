@@ -1,4 +1,5 @@
 import InteractiveHeroNetwork from "./components/InteractiveHeroNetwork";
+import EmergingInvestigations from "./components/EmergingInvestigations";
 
 // Civic Intelligence Lab — Homepage 2.0
 // Replace ONLY app/page.tsx with this file.
@@ -212,7 +213,6 @@ export default function Home() {
               </div>
             </article>
           </div>
-
           {/* Original Quantifying Welfare project retained, with no invented destination */}
           <article className="mt-6 grid gap-6 rounded-2xl border border-[#DADFD9] bg-[#EDEFE9] p-7 sm:p-9 md:grid-cols-[1fr_auto] md:items-center">
             <div>
@@ -224,7 +224,8 @@ export default function Home() {
           </article>
         </div>
       </section>
-
+{/* Emerging Investigations */}
+<EmergingInvestigations />
       {/* Interactive network spotlight */}
       <section id="networks" className="scroll-mt-24 bg-[#142D38] px-5 py-20 text-white sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
