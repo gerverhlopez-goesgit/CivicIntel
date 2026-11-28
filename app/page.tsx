@@ -43,6 +43,7 @@ const navigation = [
   { label: "Research", href: "#research" },
   { label: "Data & Methods", href: "#data" },
   { label: "About", href: "/about" },
+  { Label: "Investigations", href: "/investigations" },
 ];
 
 function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
