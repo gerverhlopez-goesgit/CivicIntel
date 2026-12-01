@@ -1,4 +1,4 @@
-import InteractiveHeroNetwork from "./components/InteractiveHeroNetwork";
+import CaliforniaPollutionHero from "./components/CaliforniaPollutionHero";
 import EmergingInvestigations from "./components/EmergingInvestigations";
 
 // Civic Intelligence Lab — Homepage 2.0
@@ -155,7 +155,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-6 lg:mt-0">
-            <InteractiveHeroNetwork />
+            <CaliforniaPollutionHero />
           </div>
         </div>
         <div className="border-t border-[#344B55]">
