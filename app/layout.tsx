@@ -23,16 +23,16 @@ export const metadata: Metadata = {
 
   description:
     "CivicIntel explores how public policy, economic incentives, institutions, and networks shape communities through interactive, evidence-based research.",
-
-  openGraph: {
-    title: "CivicIntel | Making Invisible Systems Visible",
-    description:
-      "Explore the invisible connections behind public policy, economics, institutions, and communities through interactive research.",
-    url: "https://civicintel.world",
-    siteName: "Civic Intelligence Lab",
-    type: "website",
-    locale: "en_US",
-  },
+ 
+openGraph: {
+  title: "CivicIntel | Making Invisible Systems Visible",
+  description:
+    "CivicIntel explores how public policy, economics, engineering, and environmental systems shape communities through evidence-based research and interactive visualizations.",
+  url: "https://civicintel.world",
+  siteName: "Civic Intelligence Lab",
+  type: "website",
+  locale: "en_US",
+},
 
   twitter: {
     card: "summary_large_image",
