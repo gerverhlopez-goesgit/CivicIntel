@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import CoastStudy, { CoastFigure } from "./CoastStudy";
 import CountyMap from "./CountyMap";
 import CostComparison from "./CostComparison";
@@ -58,7 +58,13 @@ const networks = [
 ];
 
 const filters = ["All", "Economy", "Environment", "Institutions"] as const;
-export default function CivicAtlas({ standalone = false }: { standalone?: boolean }) {
+export default function CivicAtlas({
+  standalone = false,
+  children,
+}: {
+  standalone?: boolean;
+  children?: ReactNode;
+}) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -165,32 +171,32 @@ export default function CivicAtlas({ standalone = false }: { standalone?: boolea
             data-open={open}
             onClick={() => setOpen(false)}
           >
-            <a href="#ocean-beach" className={s.under}>
-              Ocean Beach
+            <a href={children ? "#coastal-costs" : "#ocean-beach"} className={s.under}>
+              {children ? "Who pays?" : "Ocean Beach"}
             </a>
             <a href="#research" className={s.under}>
               Research
             </a>
-            <a href="#sources" className={s.under}>
-              Sources
+            <a href={children ? "#atlas" : "#sources"} className={s.under}>
+              {children ? "Air quality" : "Sources"}
             </a>
-            <a href="#atlas" className={s.mobileAir + " " + s.under}>
-              Air quality map
+            <a href={children ? "#cameras" : "#atlas"} className={s.mobileAir + " " + s.under}>
+              {children ? "Coastal cameras" : "Air quality map"}
             </a>
           </nav>
-          <a className={s.primary + " " + s.headerLaunch} href="#atlas">
-            Air quality map <Arrow />
+          <a className={s.primary + " " + s.headerLaunch} href={children ? "#cameras" : "#atlas"}>
+            {children ? "Coastal cameras" : "Air quality map"} <Arrow />
           </a>
         </div>
       </header>
 
       <main id="main">
-        <section className={s.hero} aria-labelledby="hero-title">
+        <section id="main-content" className={s.hero} aria-labelledby="hero-title">
           <div className={s.container + " " + s.split}>
             <div className={s.intro}>
               <span className={s.status}>
-                <i aria-hidden="true" /> California Policy Atlas <b aria-hidden="true">·</b>{" "}
-                <span>v2.4</span>
+                <i aria-hidden="true" /> {children ? "Coastal study" : "California Policy Atlas"} <b aria-hidden="true">·</b>{" "}
+                <span>{children ? "San Francisco" : "v2.4"}</span>
               </span>
               <h1 id="hero-title">
                 California’s
@@ -215,6 +221,7 @@ export default function CivicAtlas({ standalone = false }: { standalone?: boolea
         </section>
         <div className={s.container}>
           <CoastStudy standalone={standalone} />
+          {children}
           <section
             id="research"
             data-reveal=""

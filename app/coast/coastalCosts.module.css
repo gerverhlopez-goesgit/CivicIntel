@@ -1,0 +1,222 @@
+.box,
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.visual {
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.scene {
+  position: relative;
+}
+.land {
+  width: 100%;
+  height: auto;
+  border-top-left-radius: 11px;
+}
+.scene .pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.pin span {
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 2.45vw, 34px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--cobalt);
+  color: white;
+  font: 500 0.875rem/1 var(--mono);
+  transition:
+    transform 170ms ease,
+    background 170ms ease;
+}
+.pin[aria-pressed="true"] span {
+  background: var(--rust-ink);
+  transform: scale(1.13);
+}
+.scene .pin:focus-visible {
+  outline-offset: -3px;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 15px;
+  padding: 14px 24px 4px;
+}
+.options button {
+  min-height: 42px;
+  font: 560 0.875rem/1.35 var(--sans);
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 170ms ease,
+    border-color 170ms ease;
+}
+.options b {
+  font: 500 0.75rem/1 var(--mono);
+}
+.options button[aria-pressed="true"] {
+  color: var(--rust-ink);
+  border-color: currentColor;
+}
+.caption {
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  padding: 12px 24px 24px;
+}
+.answer {
+  padding: clamp(24px, 2.25vw, 36px);
+  align-self: center;
+}
+.answer > span {
+  color: var(--rust-ink);
+}
+.answer h3 {
+  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+  font-weight: 660;
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+  margin-top: 10px;
+}
+.answer p,
+.field p {
+  margin-top: 14px;
+  font-size: 0.972rem;
+  color: var(--secondary);
+  line-height: 1.62;
+  max-width: 58ch;
+}
+.records {
+  display: grid;
+  gap: 5px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  font-weight: 520;
+}
+.field {
+  border-top: 1px solid var(--line);
+  padding-top: 34px;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: center;
+}
+.field h2 {
+  margin-top: 9px;
+}
+.sources a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  color: var(--cobalt);
+  font-size: 1rem;
+}
+.sources a + a {
+  border-top: 1px solid var(--line);
+}
+.sources strong {
+  font-weight: 620;
+}
+.sources small {
+  display: block;
+  font-size: 0.84375rem;
+  color: var(--secondary);
+  margin-top: 3px;
+}
+.sources a:is(:hover, :focus-visible) strong::after {
+  transform: scaleX(1);
+}
+.sources a:is(:hover, :focus-visible) svg {
+  transform: translate(3px, -3px);
+}
+@media (hover: hover) {
+  .pin:hover span {
+    transform: scale(1.13);
+  }
+  .options button:hover {
+    color: var(--rust-ink);
+  }
+}
+@media (max-width: 1080px) {
+  .box {
+    grid-template-columns: 1fr 1fr;
+  }
+  .visual {
+    justify-content: center;
+  }
+  .land {
+    border-top-left-radius: 0;
+  }
+  .field {
+    gap: 5%;
+  }
+}
+@media (max-width: 870px) {
+  .box,
+  .field {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .field {
+    row-gap: 20px;
+  }
+  .land {
+    border-radius: 11px 11px 0 0;
+  }
+  .visual {
+    border: none;
+  }
+  .answer {
+    border-top: 1px solid var(--line);
+  }
+  .answer p,
+  .field p {
+    max-width: 70ch;
+  }
+}
+@media (max-width: 520px) {
+  .answer {
+    padding: 20px;
+  }
+  .caption {
+    padding: 10px 18px 16px;
+  }
+  .options {
+    padding: 10px 16px 4px;
+    gap: 0 13px;
+  }
+  .options button {
+    font-size: 0.8125rem;
+  }
+  .pin {
+    margin-top: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin span,
+  .options button {
+    transition: none;
+  }
+}
