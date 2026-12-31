@@ -134,7 +134,7 @@ function summarizeTracts(csv: string) {
 
 async function fetchOfficial(url: string) {
   const response = await fetch(url, {
-    next: { revalidate: 60 * 60 * 24 * 7 },
+    next: { revalidate: url === CES_URL ? 0 : 60 * 60 * 24 * 7 },
     headers: { Accept: url.endsWith("csv") ? "text/csv" : "application/geo+json, application/json" },
     signal: AbortSignal.timeout(25000),
   });
