@@ -7,6 +7,12 @@ import h from "./home.module.css";
 import { Arrow, Chevron, Crosshair } from "./Graphics";
 import s from "./atlas.module.css";
 
+const concentrationUnit = (
+  <span className={h.concentration} aria-label="micrograms per cubic meter">
+    µg/m<sup>³</sup>
+  </span>
+);
+
 type Layer = "pm25" | "pollutionPercentile" | "counties";
 type Reading = { name: string; pm25: number | null; pollutionPercentile: number | null };
 type Phase = "snapshot" | "checking" | "ready" | "offline";
@@ -191,7 +197,9 @@ export default function CountyMap({
                   ? "No data"
                   : value.toFixed(layer === "pm25" ? 2 : 1)}
             </strong>
-            {value !== null && <span>{layer === "pm25" ? " µg/m³" : " / 100"}</span>}
+            {value !== null && (
+              <span>{layer === "pm25" ? <> {concentrationUnit}</> : " / 100"}</span>
+            )}
             {layer === "counties" && <span> counties</span>}
           </div>
         )}
@@ -346,7 +354,7 @@ export default function CountyMap({
                   ? "No data"
                   : value.toFixed(layer === "pm25" ? 2 : 1)}
               {metric !== null && value !== null && (
-                <small>{layer === "pm25" ? " µg/m³" : " / 100"}</small>
+                <small>{layer === "pm25" ? <> {concentrationUnit}</> : " / 100"}</small>
               )}
             </strong>
           </div>
@@ -390,7 +398,7 @@ export default function CountyMap({
             className={s.legend}
             aria-label={`Cutoffs in ${metric.unit}. The first color is below ${metric.bins[0]}. The last is at least ${metric.bins[3]}.`}
           >
-            <span>{layer === "pm25" ? "PM2.5 · µg/m³" : "Mean percentile"}</span>
+            <span>{layer === "pm25" ? <>PM2.5 {concentrationUnit}</> : "Mean percentile"}</span>
             <div className={s.ramp}>
               {metric.colors.map((color) => (
                 <i key={color} style={{ background: color }} />

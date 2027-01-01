@@ -14,7 +14,11 @@ export function Arrow({ up = false }: { up?: boolean }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d={up ? "M5 19 19 5M6 5h13v13" : "M3 12h17m-7-7 7 7-7 7"} />
+      {up ? (
+        <path d="M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
+      ) : (
+        <path d="M3 12h17m-7-7 7 7-7 7" />
+      )}
     </svg>
   );
 }

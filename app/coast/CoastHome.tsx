@@ -271,19 +271,12 @@ function SeaLevel() {
   );
 }
 
-const studies = [
-  ["cost-of-going-green", "San Francisco buildings", "The Cost of Going Green"],
-  ["hidden-footprint-of-sugar", "Agricultural production", "The Hidden Footprint of Sugar"],
-  ["price-of-clean-water", "Water infrastructure", "The Price of Clean Water"],
-  ["real-cost-of-energy-transition", "Energy policy", "The Cost of the Energy Transition"],
-  ["who-bears-the-burden", "Environmental equity", "Who Bears the Burden?"],
-] as const;
 const projects = [
   {
     id: "living",
     tag: "Urban economics",
     title: "Compare living costs",
-    text: "Compare pay after rent and travel in two places.",
+    text: "Compare what’s left after rent and commuting in two places.",
     action: "Open calculator",
     url: "",
   },
@@ -291,7 +284,7 @@ const projects = [
     id: "pollution",
     tag: "Environmental economics",
     title: "Pollution economics",
-    text: "Estimate the value of cleaner air in your county.",
+    text: "What would cleaner air be worth in your county?",
     action: "Test a scenario",
     url: "/pollution/economics",
   },
@@ -299,28 +292,35 @@ const projects = [
     id: "sugar-study",
     tag: "Political economy",
     title: "The Politics of Sugar",
-    text: "Who gains from U.S. sugar policy? Who pays more?",
+    text: "Who benefits from U.S. sugar policy, and who pays more?",
     action: "Read study",
     url: "/projects/sugar-power",
-    network: true,
   },
   {
     id: "housing",
     tag: "Institutions",
     title: "The Homelessness System",
-    text: "Trace Alameda County funds to service providers.",
+    text: "Follow Alameda County funding to service providers.",
     action: "Read study",
     url: "/projects/homelessness",
-    network: true,
   },
 ];
 
 function Research() {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
-    <section id="research" className={s.module}>
+    <section id="research" className={s.module + " " + s.research} aria-labelledby="research-title">
       <div id="projects" className={s.sectionHead}>
-        <h2>Explore the research</h2>
+        <div>
+          <div className={s.eyebrow}>Civic Intelligence Lab · Research</div>
+          <h2 id="research-title">Featured research &amp; tools</h2>
+        </div>
+        <div id="investigations" className={s.plans}>
+          <span className={s.pill}>5 proposed</span>
+          <a id="emerging-investigations" className={s.link} href="/investigations">
+            Explore all investigations <Arrow />
+          </a>
+        </div>
       </div>
       <div className={s.grid} id="networks">
         {projects.map((p) => (
@@ -328,56 +328,26 @@ function Research() {
             <div className={s.eyebrow}>{p.tag}</div>
             <h3>{p.title}</h3>
             <p>{p.text}</p>
-            <div className={s.ctas}>
-              {p.url ? (
-                <a className={s.link} href={p.url} aria-label={p.action + " · " + p.title}>
-                  {p.action}
-                  <Arrow />
-                </a>
-              ) : (
-                <button
-                  className={s.link}
-                  type="button"
-                  aria-haspopup="dialog"
-                  aria-label={p.action + " · " + p.title}
-                  onClick={() => dialog.current?.showModal()}
-                >
-                  {p.action}
-                  <Arrow />
-                </button>
-              )}
-              {p.network && (
-                <a
-                  className={s.sideLink}
-                  aria-label={"Open network for " + p.title}
-                  href={p.url + "/network"}
-                >
-                  Open network
-                  <Arrow up />
-                </a>
-              )}
-            </div>
+            {p.url ? (
+              <a className={s.link} href={p.url} aria-label={p.action + " · " + p.title}>
+                {p.action}
+                <Arrow />
+              </a>
+            ) : (
+              <button
+                className={s.link}
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={p.action + " · " + p.title}
+                onClick={() => dialog.current?.showModal()}
+              >
+                {p.action}
+                <Arrow />
+              </button>
+            )}
           </article>
         ))}
       </div>
-      <details id="investigations" className={s.drawer}>
-        <summary>
-          Explore all investigations <span>5 proposed</span>
-          <Chevron />
-        </summary>
-        <div id="emerging-investigations" className={s.studies}>
-          {studies.map(([id, topic, title]) => (
-            <a key={id} href={"/investigations#" + id}>
-              <span>{topic}</span>
-              <strong>{title}</strong>
-              <Arrow up />
-            </a>
-          ))}
-          <a className={s.link} href="/investigations">
-            View research plans <Arrow />
-          </a>
-        </div>
-      </details>
       <CostComparison dialog={dialog} />
     </section>
   );

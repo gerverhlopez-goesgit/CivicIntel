@@ -36,10 +36,14 @@
   color: var(--navy);
   border-radius: 9px;
   padding: 2px;
-  font: 500 0.76rem/1.45 var(--mono);
+  font: 500 0.875rem/1.45 var(--mono);
   gap: 5px;
 }
 .controls span {
+  min-width: 7ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 .controls button {
@@ -117,7 +121,19 @@
   border-top: 1px solid var(--line);
   margin-top: 14px;
   padding-top: 10px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
+  line-height: 1.65;
+}
+.caption time {
+  color: var(--ink);
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+.caption svg {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
 }
 .caption a,
 .survey {
