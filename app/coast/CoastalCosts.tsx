@@ -230,7 +230,7 @@ export default function CoastalCosts() {
                 "/coast/surveys",
               ],
               [
-                "How far has the shoreline moved?",
+                "Explore the shoreline map",
                 "Seven beaches · Humboldt to San Diego",
                 "/coast/shoreline",
               ],
@@ -251,12 +251,14 @@ export default function CoastalCosts() {
               ],
               ["221 shoreline surveys", "USGS · Ocean Beach · 2004–2021", sources.surveys],
             ].map(([name, publisher, href]) => (
-              <a key={name} href={href} target="_blank" rel="noopener noreferrer">
+              <a key={name} href={href}
+                target={href.startsWith("/") ? undefined : "_blank"}
+                rel={href.startsWith("/") ? undefined : "noopener noreferrer"}>
                 <span>
                   <strong className={a.under}>{name}</strong>
                   <small>{publisher}</small>
                 </span>
-                <Arrow up />
+                <Arrow up={!href.startsWith("/")} />
               </a>
             ))}
           </div>

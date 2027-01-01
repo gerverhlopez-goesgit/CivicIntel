@@ -905,7 +905,8 @@
   color: var(--secondary);
 }
 .footLine nav {
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
 }
 
 /* Local two-place comparison */
@@ -1993,4 +1994,30 @@
 }
 .slide > div {
   margin-top: 5px;
+}
+
+.coastActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 26px;
+}
+.coastActions > div {
+  display: flex;
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  color: var(--cobalt);
+  font-size: .91rem;
+  font-weight: 580;
+}
+.coastActions > div a:hover {
+  color: var(--rust-ink);
+}
+@media (max-width: 520px) {
+  .coastActions > a { width: 100%; }
+  .coastActions > div { width: 100%; justify-content: space-between; font-size: .85rem; gap: 8px; }
+}
+@media (max-width: 365px) {
+  .coastActions > div { font-size: .78rem; }
 }

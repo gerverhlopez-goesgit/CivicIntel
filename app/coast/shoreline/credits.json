@@ -1,0 +1,163 @@
+{
+  "big-lagoon": {
+    "key": "big",
+    "photo": "Big Lagoon Park in Humboldt County, California LCCN2013634930.tif",
+    "author": "Carol M. Highsmith",
+    "caption": "The water and shoreline at Big Lagoon Park",
+    "year": 2013,
+    "position": 50,
+    "license": "Public domain",
+    "rights": "",
+    "url": "https://commons.wikimedia.org/wiki/File:Big_Lagoon_Park_in_Humboldt_County,_California_LCCN2013634930.tif",
+    "lon": -124.134,
+    "lat": 41.162,
+    "scenes": [
+      {
+        "date": "30 Aug 2023",
+        "id": "S2A_10TDL_20230830_0_L2A"
+      },
+      {
+        "date": "20 Oct 2025",
+        "id": "S2A_10TDL_20251020_0_L2A"
+      }
+    ]
+  },
+  "ten-mile": {
+    "key": "ten",
+    "photo": "Horseback riders from Ricochet Ridge Ranch enjoy Ten Mile Beach on the Pacific Coast in Fort Bragg, California LCCN2013635144.tif",
+    "author": "Carol M. Highsmith",
+    "caption": "Riders at the water’s edge on Ten Mile Beach",
+    "year": 2013,
+    "position": 65,
+    "license": "Public domain",
+    "rights": "",
+    "url": "https://commons.wikimedia.org/wiki/File:Horseback_riders_from_Ricochet_Ridge_Ranch_enjoy_Ten_Mile_Beach_on_the_Pacific_Coast_in_Fort_Bragg,_California_LCCN2013635144.tif",
+    "lon": -123.775,
+    "lat": 39.547,
+    "scenes": [
+      {
+        "date": "04 Oct 2023",
+        "id": "S2B_10SDJ_20231004_0_L2A"
+      },
+      {
+        "date": "20 Oct 2025",
+        "id": "S2A_10SDJ_20251020_0_L2A"
+      }
+    ]
+  },
+  "ocean": {
+    "key": "ocean",
+    "photo": "Ocean Beach Erosion at Sloat Blvd., 2011.jpg",
+    "author": "Amybekah",
+    "caption": "Eroded bluff at Ocean Beach near Sloat Boulevard",
+    "year": 2011,
+    "position": 53,
+    "license": "CC BY-SA 3.0",
+    "rights": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Ocean_Beach_Erosion_at_Sloat_Blvd.,_2011.jpg",
+    "lon": -122.51,
+    "lat": 37.734,
+    "scenes": [
+      {
+        "date": "06 Oct 2023",
+        "id": "S2A_10SEG_20231006_0_L2A"
+      },
+      {
+        "date": "20 Oct 2025",
+        "id": "S2B_10SEG_20251020_1_L2A"
+      }
+    ]
+  },
+  "twin-lakes": {
+    "key": "twin",
+    "photo": "Twin Lakes State Beach and lighthouse.jpg",
+    "author": "Don DeBold",
+    "caption": "Walton Lighthouse seen from Twin Lakes State Beach",
+    "year": 2013,
+    "position": 38,
+    "license": "CC BY 2.0",
+    "rights": "https://creativecommons.org/licenses/by/2.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Twin_Lakes_State_Beach_and_lighthouse.jpg",
+    "lon": -122.0,
+    "lat": 36.96,
+    "scenes": [
+      {
+        "date": "06 Oct 2023",
+        "id": "S2A_10SEF_20231006_0_L2A"
+      },
+      {
+        "date": "10 Oct 2025",
+        "id": "S2B_10SEF_20251010_0_L2A"
+      }
+    ]
+  },
+  "guadalupe": {
+    "key": "guad",
+    "photo": "US-CA-Mussel-Rock-Guadalupe-Beach.jpg",
+    "author": "Kevin P. Rice",
+    "caption": "Guadalupe-Nipomo Dunes seen from Mussel Rock",
+    "year": 2007,
+    "position": 48,
+    "license": "CC BY-SA 3.0",
+    "rights": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:US-CA-Mussel-Rock-Guadalupe-Beach.jpg",
+    "lon": -120.65,
+    "lat": 34.99,
+    "scenes": [
+      {
+        "date": "03 Oct 2023",
+        "id": "S2A_10SGD_20231003_0_L2A"
+      },
+      {
+        "date": "17 Oct 2025",
+        "id": "S2B_10SGD_20251017_0_L2A"
+      }
+    ]
+  },
+  "huntington": {
+    "key": "hunt",
+    "photo": "Huntington State Beach 3 2018-05-20.jpg",
+    "author": "Fastily",
+    "caption": "Sand and surf at Huntington State Beach",
+    "year": 2018,
+    "position": 58,
+    "license": "CC BY-SA 4.0",
+    "rights": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Huntington_State_Beach_3_2018-05-20.jpg",
+    "lon": -117.963,
+    "lat": 33.629,
+    "scenes": [
+      {
+        "date": "05 Oct 2023",
+        "id": "S2B_11SMT_20231005_0_L2A"
+      },
+      {
+        "date": "29 Oct 2025",
+        "id": "S2C_11SMT_20251029_0_L2A"
+      }
+    ]
+  },
+  "mission": {
+    "key": "mission",
+    "photo": "San Diego’s Mission Beach from the air.jpg",
+    "author": "Capvideo",
+    "caption": "Mission Beach and Mission Bay looking north from above",
+    "year": 2026,
+    "position": 74,
+    "license": "CC BY 4.0",
+    "rights": "https://creativecommons.org/licenses/by/4.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:San_Diego%E2%80%99s_Mission_Beach_from_the_air.jpg",
+    "lon": -117.254,
+    "lat": 32.76,
+    "scenes": [
+      {
+        "date": "05 Oct 2023",
+        "id": "S2B_11SMS_20231005_0_L2A"
+      },
+      {
+        "date": "01 Oct 2025",
+        "id": "S2A_11SMS_20251001_1_L2A"
+      }
+    ]
+  }
+}

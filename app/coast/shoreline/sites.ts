@@ -1,5 +1,3 @@
-// x and y are approximate display positions in the camera atlas SVG, not survey coordinates.
-// The two dates are regional source vintages in Table 2, except for Ocean Beach.
 export const assessment = "https://pubs.usgs.gov/of/2006/1219/of2006-1219.pdf";
 export const oceanReport = "https://pubs.usgs.gov/of/2007/1217/of2007-1217.pdf#page=25";
 export const sites = [
@@ -9,10 +7,6 @@ export const sites = [
     short: "Big Lagoon",
     county: "Humboldt",
     where: "About 3 km north of Patrick’s Point",
-    x: 172,
-    y: 79,
-    lx: 142,
-    ly: 72,
     local: -2.6,
     mean: 0.4,
     region: "Klamath",
@@ -20,7 +14,7 @@ export const sites = [
     late: "2002",
     table: "9A",
     note: "The shoreline moved inland here. Across the wider Klamath region, the average moved slightly toward the ocean.",
-    question: "What would it cost to move a beach entrance?",
+    question: "What would moving an entrance cost?",
     records:
       "Compare the cost of repairing an access path with the cost of moving it inland. Check the dates of closures and count how many visitors would need a detour.",
   },
@@ -30,10 +24,6 @@ export const sites = [
     short: "Ten Mile",
     county: "Mendocino",
     where: "North side of the Ten Mile River mouth",
-    x: 183,
-    y: 152,
-    lx: 152,
-    ly: 146,
     local: 3.3,
     mean: 0,
     region: "Navarro",
@@ -51,10 +41,6 @@ export const sites = [
     short: "Ocean Beach",
     county: "San Francisco",
     where: "Largest measured retreat along the beach",
-    x: 229.6,
-    y: 238,
-    lx: 190,
-    ly: 213,
     local: -49.4,
     mean: 2.7,
     region: "Ocean Beach",
@@ -72,10 +58,6 @@ export const sites = [
     short: "Twin Lakes",
     county: "Santa Cruz",
     where: "About 300 m east of Santa Cruz Harbor",
-    x: 246,
-    y: 275,
-    lx: 210,
-    ly: 282,
     local: 1.8,
     mean: -0.6,
     region: "Monterey Bay",
@@ -83,7 +65,7 @@ export const sites = [
     late: "1998",
     table: "9B",
     note: "This stretch gained sand as the wider region retreated. USGS identified sand placed near the beach during harbor dredging as a likely contributor.",
-    question: "What does it cost to reuse dredged sand?",
+    question: "What does reusing dredged sand cost?",
     records:
       "Separate the cost of clearing the harbor from the extra cost of testing, moving and placing suitable sand on the beach.",
   },
@@ -93,17 +75,13 @@ export const sites = [
     short: "Guadalupe",
     county: "San Luis Obispo",
     where: "Southern end of the Pismo dune system",
-    x: 292.5,
-    y: 367,
-    lx: 239,
-    ly: 351,
     local: -6.7,
     mean: -0.6,
     region: "Santa Barbara North",
     early: "1976",
     late: "1998",
     table: "9B",
-    note: "The largest retreat in the statewide short-term study occurred here. The measurement tracks the shoreline. The top of a dune can move a different distance.",
+    note: "The study’s steepest short-term retreat was here. The dune crest can move independently of the water’s edge.",
     question: "Where could a trail be moved?",
     records:
       "Map the trail and the dune edge separately. Estimate construction and maintenance costs for each route and check which habitats it would cross.",
@@ -114,10 +92,6 @@ export const sites = [
     short: "Huntington",
     county: "Orange",
     where: "About 600 m north of the jetty",
-    x: 385,
-    y: 431,
-    lx: 302,
-    ly: 414,
     local: 2.8,
     mean: 0.5,
     region: "San Pedro",
@@ -134,27 +108,26 @@ export const sites = [
     name: "Mission Beach",
     short: "Mission Beach",
     county: "San Diego",
-    where: "Mission Beach Park, just north of the Mission Bay jetty",
-    x: 414,
-    y: 471,
-    lx: 337,
-    ly: 477,
+    where: "Mission Beach Park, north of the Mission Bay jetty",
     local: -3.6,
     mean: -0.8,
     region: "San Diego",
     early: "1972",
     late: "1998",
     table: "9C",
-    note: "This stretch retreated faster than the San Diego region overall. The surveys capture the change between two dates. They cannot tell us how far the shoreline moved each winter.",
-    question: "Would a narrower beach affect local businesses?",
+    note: "At this spot the shoreline retreated 4.5 times as fast as the San Diego regional average. The two surveys can’t tell us which winters accounted for the change.",
+    question: "Would a narrower beach hurt businesses?",
     records:
       "Compare beach visits and nearby sales on days with similar weather and tides. Check whether visitors moved to another beach before counting a loss for the city.",
   },
-];
+] as const;
 export type Site = (typeof sites)[number];
 export const total = (site: Site) => site.slug === "ocean";
 export const unit = (site: Site) => (total(site) ? "m" : "m/yr");
-export const source = (site: Site) => (total(site) ? oceanReport : assessment);
+export const source = (site: Site) =>
+  site.slug === "ocean"
+    ? oceanReport
+    : assessment + "#page=" + ({ "9A": 41, "9B": 52, "9C": 66 } as const)[site.table];
 export const sign = (n: number) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(1);
 export function csv() {
   const rows = [

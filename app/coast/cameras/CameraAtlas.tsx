@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mark, Arrow } from "../Graphics";
+import CoastHeader from "../CoastHeader";
+import { Arrow } from "../Graphics";
 import { sources } from "../coastData";
 import CoastArt from "../CoastArt";
 import sites from "./locations.json";
@@ -430,25 +431,7 @@ export default function CameraAtlas({ standalone = false }: { standalone?: boole
       <a className={a.skip} href="#map">
         Skip to map
       </a>
-      <header className={a.header}>
-        <div className={a.container + " " + s.bar}>
-          <a className={a.brand} href={home}>
-            <Mark />
-            Civic Intelligence Lab
-          </a>
-          <nav aria-label="Cameras">
-            <a className={a.under} href="#directory">
-              Directory
-            </a>
-            <a className={a.under} href="#methods">
-              Sources
-            </a>
-            <a className={a.under} href={home + "#coastal-costs"}>
-              Who pays?
-            </a>
-          </nav>
-        </div>
-      </header>
+      <CoastHeader page="cameras" standalone={standalone} />
       <main className={a.container}>
         <section className={s.intro}>
           <p className={s.micro}>

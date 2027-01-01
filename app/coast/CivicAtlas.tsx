@@ -2,9 +2,10 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import CoastStudy, { CoastFigure } from "./CoastStudy";
+import CoastHeader from "./CoastHeader";
 import CountyMap from "./CountyMap";
 import CostComparison from "./CostComparison";
-import { Arrow, City, Contours, Mark } from "./Graphics";
+import { Arrow, City, Contours } from "./Graphics";
 import { csv } from "./exportData";
 import snapshot from "./county-snapshot.json";
 import s from "./atlas.module.css";
@@ -66,8 +67,6 @@ export default function CivicAtlas({
   children?: ReactNode;
 }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
-  const [open, setOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const download = useRef<HTMLAnchorElement>(null);
@@ -128,78 +127,15 @@ export default function CivicAtlas({
       <a className={s.skip} href="#main">
         Skip to content
       </a>
-      <header
-        className={s.header}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") {
-            setOpen(false);
-            menuButton.current?.focus();
-          }
-        }}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
-        }}
-      >
-        <div className={s.container + " " + s.headInner}>
-          <a href="#top" className={s.brand} onClick={() => setOpen(false)}>
-            <Mark />
-            <span>Civic Intelligence Lab</span>
-          </a>
-          <button
-            ref={menuButton}
-            className={s.mobile}
-            aria-controls="ci-menu"
-            aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen(!open)}
-          >
-            <svg
-              width="22"
-              height="22"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              viewBox="0 0 22 22"
-              aria-hidden="true"
-            >
-              <path d={open ? "M4 4l14 14M18 4 4 18" : "M2 5h18M2 11h18M2 17h18"} />
-            </svg>
-          </button>
-          <nav
-            id="ci-menu"
-            className={s.nav}
-            aria-label="Main"
-            data-open={open}
-            onClick={() => setOpen(false)}
-          >
-            <a href={children ? "#coastal-costs" : "#ocean-beach"} className={s.under}>
-              {children ? "Who pays?" : "Ocean Beach"}
-            </a>
-            <a href={url("/coast/surveys")} className={s.under}>
-              Surveys
-            </a>
-            <a href="#research" className={s.under}>
-              Research
-            </a>
-            <a href={children ? "#atlas" : "#sources"} className={s.under}>
-              {children ? "Air quality" : "Sources"}
-            </a>
-            <a href={children ? url("/coast/cameras") : "#atlas"} className={s.mobileAir + " " + s.under}>
-              {children ? "Coastal cameras" : "Air quality map"}
-            </a>
-          </nav>
-          <a className={s.primary + " " + s.headerLaunch} href={children ? url("/coast/cameras") : "#atlas"}>
-            {children ? "Coastal cameras" : "Air quality map"} <Arrow />
-          </a>
-        </div>
-      </header>
+      <CoastHeader page={children ? "home" : "coast"} standalone={standalone} />
 
       <main id="main">
         <section id="main-content" className={s.hero} aria-labelledby="hero-title">
           <div className={s.container + " " + s.split}>
             <div className={s.intro}>
               <span className={s.status}>
-                <i aria-hidden="true" /> {children ? "Coastal study" : "California Policy Atlas"} <b aria-hidden="true">·</b>{" "}
-                <span>{children ? "San Francisco" : "v2.4"}</span>
+                <i aria-hidden="true" /> Shoreline history <b aria-hidden="true">·</b>{" "}
+                <span>7 beaches</span>
               </span>
               <h1 id="hero-title">
                 California’s
@@ -207,16 +143,17 @@ export default function CivicAtlas({
                 changing <span>coast.</span>
               </h1>
               <p>
-                At San Francisco’s Ocean Beach, waves erode the bluff above a wastewater tunnel.
-                What does it cost to protect the shoreline as sea levels rise?
+                Compare shoreline changes at seven beaches from Humboldt to San Diego.
+                See what San Francisco is spending to protect Ocean Beach.
               </p>
-              <div className={s.actions}>
-                <a className={s.primary} href="#costs">
-                  See project costs <Arrow />
+              <div className={s.coastActions}>
+                <a className={s.primary} href={url("/coast/shoreline")}>
+                  Explore shoreline map <Arrow />
                 </a>
-                <a className={s.ghost} href="#sea-level">
-                  Sea level scenarios
-                </a>
+                <div>
+                  <a className={s.under} href="#costs">Project costs ↓</a>
+                  <a className={s.under} href="#sea-level">Sea level scenarios ↓</a>
+                </div>
               </div>
             </div>
             <CoastFigure />
@@ -452,6 +389,9 @@ export default function CivicAtlas({
         <div className={s.container + " " + s.footLine}>
           <span>© 2026 Civic Intelligence Lab</span>
           <nav aria-label="Footer">
+            <a href={url("/coast/shoreline")} className={s.under}>
+              Shoreline map
+            </a>
             <a href={url("/about")} className={s.under}>
               About
             </a>

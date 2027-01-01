@@ -1,6 +1,7 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
-import { Mark, Arrow } from "../Graphics";
+import CoastHeader from "../CoastHeader";
+import { Arrow } from "../Graphics";
 import { images } from "./tiles";
 import windows from "./windows.json";
 import a from "../atlas.module.css";
@@ -186,31 +187,7 @@ export default function Satellite({ standalone = false }: { standalone?: boolean
       <a className={a.skip} href="#compare">
         Skip to comparison
       </a>
-      <header className={a.header}>
-        <div className={a.container + " " + s.head}>
-          <a href={home} className={a.brand}>
-            <Mark />
-            Civic Intelligence Lab
-          </a>
-          <nav aria-label="Satellite">
-            <a className={a.under} href={home + "coast/surveys"}>
-              Surveys
-            </a>
-            <a className={a.under} href="#costs">
-              Local costs
-            </a>
-            <a className={a.under} href="#sources">
-              Sources
-            </a>
-          </nav>
-          <a
-            className={a.primary + " " + a.headerLaunch}
-            href={home + "coast/cameras?site=" + site.id}
-          >
-            Coastal cameras <Arrow />
-          </a>
-        </div>
-      </header>
+      <CoastHeader page="satellite" standalone={standalone} cameraSite={site.id} />
       <main className={a.container}>
         <section className={s.hero} id="compare">
           <div className={s.intro}>

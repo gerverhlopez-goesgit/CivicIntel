@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import a from "../atlas.module.css";
-import { Mark, Arrow } from "../Graphics";
+import CoastHeader from "../CoastHeader";
+import { Arrow } from "../Graphics";
 import data from "./surveys.json";
 import Tide from "./Tide";
 import s from "./surveys.module.css";
@@ -385,31 +386,7 @@ export default function Surveys({ standalone = false }: { standalone?: boolean }
       <a className={a.skip} href="#story">
         Skip to study
       </a>
-      <header className={a.header}>
-        <div className={a.container + " " + s.head}>
-          <a href={home} className={a.brand}>
-            <Mark />
-            Civic Intelligence Lab
-          </a>
-          <nav aria-label="Surveys">
-            <a className={a.under} href={home + "coast/satellite"}>
-              Satellite
-            </a>
-            <a className={a.under} href="#sites">
-              Study sites
-            </a>
-            <a className={a.under} href="#records">
-              Records
-            </a>
-            <a className={a.under} href="#methods">
-              Sources
-            </a>
-          </nav>
-          <a className={a.primary + " " + a.headerLaunch} href={home + "coast/cameras"}>
-            Coastal cameras <Arrow />
-          </a>
-        </div>
-      </header>
+      <CoastHeader page="surveys" standalone={standalone} />
       <main id="story" className={a.container}>
         <Chart />
         <a className={a.inlineLink} style={{marginTop:24}} href={home+"coast/shoreline?site=ocean"}>
