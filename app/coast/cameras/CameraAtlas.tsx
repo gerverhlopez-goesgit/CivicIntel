@@ -634,7 +634,8 @@ export default function CameraAtlas({ standalone = false }: { standalone?: boole
                 <a href={sources.surveys}>221 USGS surveys of Ocean Beach from 2004 to 2021</a>.
                 Compare the same reference elevation along fixed lines across the beach. Measure
                 bluff retreat separately. We still need comparable surveys to build a 20-year
-                record.
+                record.{" "}
+                <a href={home + "coast/surveys"}>Explore the historical surveys.</a>
               </p>
               <p>
                 Map outlines use{" "}

@@ -225,6 +225,11 @@ export default function CoastalCosts() {
           <div className={s.sources}>
             {[
               [
+                "Can a beach grow and erode?",
+                "Historical surveys · Explore the evidence",
+                "/coast/surveys",
+              ],
+              [
                 "Explore the coastal camera map",
                 "California coast · San Francisco and Pacifica pilot",
                 "/coast/cameras?site=ocean",

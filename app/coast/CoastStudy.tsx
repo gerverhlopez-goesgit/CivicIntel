@@ -259,6 +259,9 @@ export default function CoastStudy({ standalone }: { standalone: boolean }) {
             covering 2004–2021.
           </p>
           <div>
+            <a className={s.inlineLink} href={standalone ? "https://civicintel.world/coast/surveys" : "/coast/surveys"}>
+              Explore historical surveys <Arrow />
+            </a>
             <a className={s.inlineLink} href={sources.erosion}>
               USGS report, chapter 2 <Arrow up />
             </a>

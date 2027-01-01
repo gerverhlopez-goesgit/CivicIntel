@@ -174,6 +174,9 @@ export default function CivicAtlas({
             <a href={children ? "#coastal-costs" : "#ocean-beach"} className={s.under}>
               {children ? "Who pays?" : "Ocean Beach"}
             </a>
+            <a href={url("/coast/surveys")} className={s.under}>
+              Surveys
+            </a>
             <a href="#research" className={s.under}>
               Research
             </a>
