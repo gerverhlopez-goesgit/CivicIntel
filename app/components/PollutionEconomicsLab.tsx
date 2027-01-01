@@ -271,7 +271,7 @@ export default function PollutionEconomicsLab() {
         </aside>
       </div>
       <div className="border-t border-[#DDE5DF] bg-[#F8F9F6] px-5 py-5 text-xs leading-6 text-[#536A70] sm:px-8">
-        <strong className="text-[#27434B]">Sources and scope.</strong> The baseline county PM2.5 value comes from CivicIntel's existing
+        <strong className="text-[#27434B]">Sources and scope.</strong> The baseline county PM2.5 value comes from Civic Intelligence Lab's existing
         population-weighted CalEnviroScreen 5.0 aggregation (2022–2024; identified wildfire-smoke days excluded).
         User-entered population, health incidence, epidemiological risk and dollar valuation are not provided or verified by CalEnviroScreen.
         The calculation represents hypothetical benefits of an assumed concentration reduction, <strong>not the total cost of existing pollution</strong>.

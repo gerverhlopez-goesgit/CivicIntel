@@ -1,12 +1,14 @@
 import CoastHeader from "../coast/CoastHeader";
 import type { Metadata } from "next";
+import { labCard } from "../brandCards";
 
 export const metadata: Metadata = {
-  title: "About Civic Intelligence Lab",
+  title: { absolute: "About Civic Intelligence Lab" },
   description:
-    "Meet CivicIntel, an independent student led research initiative combining political economy, environmental economics, and chemical engineering to make complex systems understandable.",
+    "Meet Civic Intelligence Lab, an independent student led research initiative combining political economy, environmental economics, and chemical engineering to make complex systems understandable.",
   openGraph: {
-    title: "About Civic Intelligence Lab | CivicIntel",
+    images: [labCard],
+    title: "About Civic Intelligence Lab",
     description:
       "Two interdisciplinary perspectives. One commitment to transparent, evidence-based research into policy, economics, engineering, and communities.",
     url: "/about",
@@ -221,7 +223,7 @@ export default function AboutPage() {
           </div>
           <div className="space-y-6 text-base leading-8 text-[#52646B] sm:text-lg">
             <p>
-              Civic Intelligence Lab (CivicIntel) investigates how public policies, economic incentives, institutions, industries, and technological systems interact to shape communities and everyday life.
+              Civic Intelligence Lab investigates how public policies, economic incentives, institutions, industries, and technological systems interact to shape communities and everyday life.
             </p>
             <p>
               We believe these relationships should be easier to explore. Through data analysis, interactive network maps, and evidence-based research, we aim to make the forces behind public decisions more visible and accessible.
@@ -242,7 +244,7 @@ export default function AboutPage() {
               Different disciplines. A shared commitment to evidence.
             </h2>
             <p className="max-w-xl leading-8 text-[#52646B]">
-              CivicIntel brings together two UC Berkeley seniors whose academic training offers complementary ways of understanding public problems. The initiative is student-led and independent of UC Berkeley as an institution.
+              Civic Intelligence Lab brings together two UC Berkeley seniors whose academic training offers complementary ways of understanding public problems. The initiative is student-led and independent of UC Berkeley as an institution.
             </p>
           </div>
 
@@ -297,7 +299,7 @@ export default function AboutPage() {
                 <h3 className="mt-3 font-serif text-3xl leading-tight">Policy meets physical reality.</h3>
               </div>
               <p className="leading-8 text-[#C5D6D9]">
-                Policies operate through real infrastructure, industries, and technologies. Bringing these perspectives together helps CivicIntel examine not only why decisions are made and who is affected, but also whether proposed solutions are technically and economically realistic.
+                Policies operate through real infrastructure, industries, and technologies. Bringing these perspectives together helps Civic Intelligence Lab examine not only why decisions are made and who is affected, but also whether proposed solutions are technically and economically realistic.
               </p>
             </div>
           </div>

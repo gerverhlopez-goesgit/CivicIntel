@@ -5,7 +5,7 @@ import CaliforniaPollutionMap from "../components/CaliforniaPollutionMap";
 export const metadata: Metadata = {
   title: "California Pollution Explorer",
   description:
-    "Explore California county-level PM2.5 and environmental burden using CalEnviroScreen 5.0. A CivicIntel data exploration—not live monitoring or modeled pollution costs.",
+    "Explore California county-level PM2.5 and environmental burden using CalEnviroScreen 5.0. A Civic Intelligence Lab data exploration—not live monitoring or modeled pollution costs.",
 };
 
 export default function PollutionPage() {
@@ -17,7 +17,7 @@ export default function PollutionPage() {
 
       <section className="bg-[#10232D] px-5 pb-14 pt-14 text-white sm:px-8 sm:pb-16 sm:pt-16">
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B77B]">CivicIntel · Environmental Economics · Spatial Analysis</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B77B]">Civic Intelligence Lab · Environmental Economics · Spatial Analysis</p>
           <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[1.1] tracking-tight sm:text-6xl">
             The Cost of <em className="font-normal text-[#E0B77B]">Pollution.</em>
           </h1>
@@ -56,7 +56,7 @@ export default function PollutionPage() {
           </div>
         </div>
       </section>
-      <footer className="bg-[#10232D] px-5 py-8 text-xs text-[#9AB4B9] sm:px-8"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3"><span>© 2026 Civic Intelligence Lab</span><a className="hover:text-[#E0B77B]" href="/">Back to CivicIntel →</a></div></footer>
+      <footer className="bg-[#10232D] px-5 py-8 text-xs text-[#9AB4B9] sm:px-8"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3"><span>© 2026 Civic Intelligence Lab</span><a className="hover:text-[#E0B77B]" href="/">Back to Civic Intelligence Lab →</a></div></footer>
       </main>
     </div>
   );

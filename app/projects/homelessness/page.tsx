@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "The Homelessness System | Civic Intelligence Lab",
+  title: "The Homelessness System",
   description:
     "An evidence-led investigation of homelessness funding, institutions, service providers, and public accountability in Alameda County, Oakland, and Berkeley.",
 };
@@ -128,7 +128,7 @@ export default function HomelessnessResearchPage() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-[330px] w-[330px] rounded-full border border-[#31515A] opacity-40 sm:h-[520px] sm:w-[520px]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.12fr_0.88fr]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#DAB078]">CivicIntel / Research Project 002</p>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#DAB078]">Civic Intelligence Lab / Research Project 002</p>
             <h1 className="mt-7 max-w-4xl font-serif text-5xl leading-[1.07] tracking-tight sm:text-6xl lg:text-7xl">
               The <span className="italic text-[#E7B778]">Homelessness</span> System
             </h1>
@@ -357,7 +357,7 @@ export default function HomelessnessResearchPage() {
       <footer className="bg-[#102530] px-6 py-9 text-sm text-[#B6CBCE]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5">
           <p>© 2026 Civic Intelligence Lab · The Homelessness System</p>
-          <Link href="/" className="font-medium hover:text-white hover:underline">Return to CivicIntel →</Link>
+          <Link href="/" className="font-medium hover:text-white hover:underline">Return to Civic Intelligence Lab →</Link>
         </div>
       </footer>
       </main>

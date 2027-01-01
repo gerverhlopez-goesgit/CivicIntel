@@ -63,14 +63,67 @@
   gap: clamp(14px, 1.6vw, 24px);
 }
 .shell .brand {
-  gap: 10px;
+  position: relative;
+  isolation: isolate;
+  gap: 9px;
+  min-height: 48px;
   font-size: 1.13rem;
+  line-height: 1.04;
   font-weight: 715;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.043em;
   white-space: nowrap;
   margin-right: auto;
+  border-radius: 7px;
 }
-.shortName,
+.brand svg {
+  width: 35px;
+  height: 35px;
+}
+.shell[data-coastal="true"] .brand {
+  color: #fff;
+  padding-inline: 10px;
+  margin-left: -10px;
+  text-shadow: 0 1px 4px #071634a8;
+}
+
+/* One decorative Bay panorama, revealed from west to east. */
+.sunrise {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background:
+    linear-gradient(180deg, #06183799, #0718318c 55%, #081a3399),
+    #142747 url("./daybreak.webp") center 59% / cover no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sunrise > span {
+    background: #071834;
+    opacity: 0;
+    animation: firstLight 1.42s ease-in-out backwards;
+  }
+}
+@keyframes firstLight {
+  from {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (forced-colors: active), print {
+  .sunrise {
+    display: none;
+  }
+  .shell[data-coastal="true"] .brand {
+    color: #111827;
+    text-shadow: none;
+  }
+}
 .shell .trigger {
   display: none;
 }
@@ -281,14 +334,6 @@
     gap: 12px;
   }
 }
-@media (min-width: 960px) and (max-width: 1060px) {
-  .longName {
-    display: none;
-  }
-  .shortName {
-    display: inline;
-  }
-}
 @media (max-width: 959px) {
   .shell .trigger {
     display: flex;
@@ -367,12 +412,6 @@
   .row {
     width: calc(100% - 32px);
   }
-  .longName {
-    display: none;
-  }
-  .shortName {
-    display: inline;
-  }
   .primary {
     gap: 8px;
   }
@@ -422,15 +461,37 @@
     gap: 3px;
     letter-spacing: -0.018em;
   }
-  .shell .brand {
-    gap: 6px;
-    font-size: 1rem;
-  }
-  .brand svg {
-    width: 30px;
-  }
   .main .link {
     font-size: 0.9rem;
+  }
+}
+@media (min-width: 960px) and (max-width: 1126px), (max-width: 490px) {
+  .shell .brand {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .wordmark span {
+    display: block;
+  }
+  .brand svg {
+    width: 31px;
+    height: 31px;
+  }
+}
+@media (max-width: 540px) {
+  .shell[data-coastal="true"] .brand {
+    padding-inline: 6px;
+    margin-left: -6px;
+  }
+}
+@media (max-width: 358px) {
+  .shell .brand {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .brand svg {
+    width: 29px;
+    height: 29px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

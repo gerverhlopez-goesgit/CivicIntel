@@ -138,7 +138,7 @@ function exportCsv() {
       "Access check",
       "Feed or refresh",
       "Replay",
-      "Use on CivicIntel",
+      "Use on Civic Intelligence Lab",
       "Link review",
       "Directory or reference",
     ],
@@ -880,7 +880,7 @@ export default function CameraAtlas({ standalone = false }: { standalone?: boole
                 Check the host’s terms before saving or sharing images. PacificaView describes a
                 12-hour rewind. You can load a YouTube player for those four views, the Historic
                 Lifeboat Station, Monterey Bay Aquarium and Cayucos. The offline preview links to
-                the sources instead. If a stream changes, check the operator’s page. CivicIntel
+                the sources instead. If a stream changes, check the operator’s page. Civic Intelligence Lab
                 stores no footage.
               </p>
               <p>
@@ -925,7 +925,7 @@ export default function CameraAtlas({ standalone = false }: { standalone?: boole
         <div className={a.container + " " + a.footLine}>
           <span>© Civic Intelligence Lab</span>
           <a className={a.under} href={home}>
-            Back to CivicIntel <Arrow />
+            Back to Civic Intelligence Lab <Arrow />
           </a>
         </div>
       </footer>

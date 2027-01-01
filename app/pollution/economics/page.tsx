@@ -17,7 +17,7 @@ export default function PollutionEconomicsPage() {
 
       <section className="bg-[#10232D] px-5 pb-16 pt-14 text-white sm:px-8 sm:pt-20">
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold uppercase tracking-[0.23em] text-[#E0B77B]">CivicIntel · Environmental Economics · Research Prototype</p>
+          <p className="text-xs font-bold uppercase tracking-[0.23em] text-[#E0B77B]">Civic Intelligence Lab · Environmental Economics · Research Prototype</p>
           <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-tight tracking-tight sm:text-6xl">
             Putting a value on <em className="font-normal text-[#E0B77B]">cleaner air.</em>
           </h1>

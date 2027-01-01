@@ -1,12 +1,14 @@
 import CoastHeader from "../coast/CoastHeader";
 import type { Metadata } from "next";
+import { labCard } from "../brandCards";
 
 export const metadata: Metadata = {
   title: "Investigations",
   description:
-    "Explore CivicIntel's proposed investigations into energy, industrial systems, clean water, supply chains, and environmental burdens—connecting economics, policy, and engineering.",
+    "Explore Civic Intelligence Lab's proposed investigations into energy, industrial systems, clean water, supply chains, and environmental burdens—connecting economics, policy, and engineering.",
   openGraph: {
-    title: "Investigations | CivicIntel",
+    images: [labCard],
+    title: "Investigations | Civic Intelligence Lab",
     description:
       "Five interdisciplinary research directions at the intersection of economics, public policy, engineering, and communities.",
     url: "/investigations",
@@ -268,7 +270,7 @@ export default function InvestigationsPage() {
         <div aria-hidden="true" className="pointer-events-none absolute -left-20 top-12 h-72 w-72 rounded-full bg-[#8FB9AF]/10 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-[#D0A16A]/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0B77B]">Interdisciplinary research · CivicIntel</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0B77B]">Interdisciplinary research · Civic Intelligence Lab</p>
           <div className="mt-5 grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
             <div>
               <h1 className="max-w-4xl font-serif text-[clamp(3.1rem,6vw,5.4rem)] leading-[1.06] tracking-tight">
@@ -327,7 +329,7 @@ export default function InvestigationsPage() {
             <p>Our proposed portfolio connects two complementary approaches: evaluating incentives, institutions, and distributional tradeoffs; and understanding the technologies, processes, and physical constraints that shape real-world outcomes.</p>
             <p>As these proposals become active projects, we intend to document data sources, methods, assumptions, uncertainty, and limitations. A research question is not a research finding.</p>
             <a href="/about" className="inline-flex items-center gap-2 font-semibold text-[#775732] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A47942]">
-              Learn about CivicIntel's approach <Arrow diagonal />
+              Learn about our approach <Arrow diagonal />
             </a>
           </div>
         </div>

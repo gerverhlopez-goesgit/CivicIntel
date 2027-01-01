@@ -191,6 +191,21 @@ function Icon({ kind }: { kind: "waves" | "menu" | "close" | "down" | "contents"
   );
 }
 
+// The entrance is CSS-only. Replay on deliberate hover or keyboard focus.
+function replaySunrise(link: HTMLAnchorElement) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sky = link.querySelector<HTMLElement>("." + s.sunrise);
+  if (!sky || typeof sky.animate !== "function") return;
+  if (sky.getAnimations({ subtree: true }).some((a) => a.playState === "running")) return;
+  Array.from(sky.children).forEach((panel, i) => {
+    panel.animate([{ opacity: 0 }, { opacity: 0.77, offset: 0.22 }, { opacity: 0 }], {
+      duration: 980,
+      easing: "ease-in-out",
+      delay: i * 92,
+    });
+  });
+}
+
 export default function CoastHeader({ page, standalone, cameraSite }: Props) {
   const uid = useId();
   const root = useRef<HTMLElement>(null);
@@ -303,10 +318,22 @@ export default function CoastHeader({ page, standalone, cameraSite }: Props) {
           className={s.brand}
           href={page === "home" ? "#top" : href("/")}
           aria-label="Civic Intelligence Lab home"
+          onPointerEnter={onCoast ? (event) => {
+            if (event.pointerType === "mouse") replaySunrise(event.currentTarget);
+          } : undefined}
+          onFocus={onCoast ? (event) => {
+            if (event.currentTarget.matches(":focus-visible")) replaySunrise(event.currentTarget);
+          } : undefined}
         >
-          <Mark />
-          <span className={s.longName}>Civic Intelligence Lab</span>
-          <span className={s.shortName}>CivicIntel</span>
+          {onCoast && (
+            <span className={s.sunrise} aria-hidden="true">
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <span key={i} style={{ animationDelay: i * 165 + "ms" }} />
+              ))}
+            </span>
+          )}
+          <Mark coastal={onCoast} />
+          <span className={s.wordmark}>Civic <span>Intelligence Lab</span></span>
         </a>
         <button
           data-main

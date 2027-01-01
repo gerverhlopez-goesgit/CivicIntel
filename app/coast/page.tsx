@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CivicAtlas from "./CivicAtlas";
 
 export const metadata: Metadata = {
-  title: { absolute: "Ocean Beach study | CivicIntel" },
+  title: "Ocean Beach study",
   description:
     "Compare past shoreline changes at Ocean Beach, San Francisco’s spending on coastal protection and five local sea level scenarios through 2100.",
 };

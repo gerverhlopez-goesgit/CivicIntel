@@ -17,17 +17,17 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://civicintel.world"),
 
   title: {
-    default: "CivicIntel | Making Invisible Systems Visible",
-    template: "%s | CivicIntel",
+    default: "Civic Intelligence Lab | Making Invisible Systems Visible",
+    template: "%s | Civic Intelligence Lab",
   },
 
   description:
-    "CivicIntel explores how public policy, economic incentives, institutions, and networks shape communities through interactive, evidence-based research.",
+    "Civic Intelligence Lab explores how public policy, economic incentives, institutions, and networks shape communities through interactive, evidence-based research.",
  
 openGraph: {
-  title: "CivicIntel | Making Invisible Systems Visible",
+  title: "Civic Intelligence Lab | Making Invisible Systems Visible",
   description:
-    "CivicIntel explores how public policy, economics, engineering, and environmental systems shape communities through evidence-based research and interactive visualizations.",
+    "Civic Intelligence Lab explores how public policy, economics, engineering, and environmental systems shape communities through evidence-based research and interactive visualizations.",
   url: "https://civicintel.world",
   siteName: "Civic Intelligence Lab",
   type: "website",
@@ -36,7 +36,7 @@ openGraph: {
 
   twitter: {
     card: "summary_large_image",
-    title: "CivicIntel | Making Invisible Systems Visible",
+    title: "Civic Intelligence Lab | Making Invisible Systems Visible",
     description:
       "Independent research making complex economic, political, and institutional networks visible.",
   },

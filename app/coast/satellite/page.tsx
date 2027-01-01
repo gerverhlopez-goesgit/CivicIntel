@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { coastCard } from "../../brandCards";
 import Satellite from "./Satellite";
 
 const title = "California coast from space";
@@ -8,8 +9,14 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/coast/satellite" },
-  openGraph: { title, description, url: "/coast/satellite" },
-  twitter: { title, description },
+  openGraph: {
+    title,
+    description,
+    images: [coastCard],
+    siteName: "Civic Intelligence Lab",
+    url: "/coast/satellite",
+  },
+  twitter: { title, description, card: "summary_large_image", images: [coastCard] },
 };
 export default function SatellitePage() {
   return <Satellite />;

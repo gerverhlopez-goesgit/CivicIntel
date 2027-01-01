@@ -23,17 +23,35 @@ export function Arrow({ up = false }: { up?: boolean }) {
   );
 }
 
-export function Mark() {
+export function Mark({ coastal = false }: { coastal?: boolean }) {
   return (
-    <svg className={s.mark} viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
-      <rect width="36" height="36" rx="6" fill="#1E3A8A" />
-      <path
-        d="M19.8 14.8c-1.2-5.2-10-5.3-10 3.2s8.8 8.4 10 3.1M25 11v14"
-        stroke="white"
-        strokeWidth="3.3"
-        fill="none"
-      />
-      <path d="M23.35 7.1h3.3v2h-3.3z" fill="#D6B568" />
+    <svg
+      className={s.mark}
+      viewBox="0 0 104 104"
+      width="35"
+      height="35"
+      aria-hidden="true"
+      data-mark={coastal ? "daybreak" : "civic-grid"}
+    >
+      {coastal ? (
+        <g fill="currentColor">
+          <path d="M22 43A30 30 0 0 1 82 43Z" />
+          <path d="M2 59C36 26 55 72 102 46Q102 53 100 60C56 86 36 42 6 71Q3 65 2 59Z" />
+          <path d="M9 77C34 51 58 91 97 68Q93 77 85 84C56 94 37 65 16 85Q12 81 9 77Z M22 89C36 76 51 93 76 90Q50 106 22 89Z" />
+        </g>
+      ) : (
+        <>
+          <path
+            fill="#1E3A8A"
+            d="M3 33A30 30 0 0 1 33 3V33Z M38 3H66V33H38Z M3 38H33V66H3Z M3 71H33V101A30 30 0 0 1 3 71Z"
+          />
+          <path
+            fill="#1B4332"
+            d="M38 71H66V101H38Z M71 71H101A30 30 0 0 1 71 101Z M39 66A27 27 0 0 1 66 39V66Z"
+          />
+          <circle cx="86" cy="18" r="15" fill="#C84B31" />
+        </>
+      )}
     </svg>
   );
 }

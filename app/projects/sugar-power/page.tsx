@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "The Politics of Sugar | Civic Intelligence Lab",
+  title: "The Politics of Sugar",
   description:
-    "A CivicIntel research project exploring the history, economic impacts, and political networks behind U.S. sugar protections.",
+    "A Civic Intelligence Lab research project exploring the history, economic impacts, and political networks behind U.S. sugar protections.",
 };
 
 const questions = [
@@ -101,7 +101,7 @@ export default function SugarPowerPage() {
       <section className="bg-[#162630] px-6 py-20 text-white sm:py-28">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#DBAE71]">
-            CivicIntel / Research Project 001
+            Civic Intelligence Lab / Research Project 001
           </p>
           <h1 className="mt-7 max-w-4xl text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
             The Politics <span className="text-[#DBAE71]">of Sugar</span>
@@ -337,7 +337,7 @@ export default function SugarPowerPage() {
       <footer className="bg-[#162630] px-6 py-8 text-sm text-[#BDCFD0]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <p>© 2026 Civic Intelligence Lab</p>
-          <Link href="/" className="hover:text-white hover:underline">Return to CivicIntel</Link>
+          <Link href="/" className="hover:text-white hover:underline">Return to Civic Intelligence Lab</Link>
         </div>
       </footer>
       </main>

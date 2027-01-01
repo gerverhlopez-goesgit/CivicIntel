@@ -215,7 +215,7 @@ export default function CaliforniaPollutionMap() {
         </div>
       ) : null}
       <div className="mt-6 border-t border-[#35515C] pt-5 text-xs leading-6 text-[#99B5BB]">
-        <p><strong className="text-[#DDE8E7]">Method:</strong> County results are CivicIntel population-weighted summaries of CalEnviroScreen 5.0 census-tract indicators, using 2024 population estimates. CalEnviroScreen is not a real-time air monitor. The PM2.5 data represent 2022–2024 and exclude identified wildfire-smoke days. The pollution-burden layer averages tract statewide percentiles, not dollar costs or official county percentiles.</p>
+        <p><strong className="text-[#DDE8E7]">Method:</strong> County results are the lab’s population-weighted summaries of CalEnviroScreen 5.0 census-tract indicators, using 2024 population estimates. CalEnviroScreen is not a real-time air monitor. The PM2.5 data represent 2022–2024 and exclude identified wildfire-smoke days. The pollution-burden layer averages tract statewide percentiles, not dollar costs or official county percentiles.</p>
         <p className="mt-2">Sources: <a className="underline decoration-[#66828B] underline-offset-4 hover:text-[#E4BC83]" target="_blank" rel="noreferrer" href="https://publish.data.ca.gov/dataset/calenviroscreen-5-0">California OEHHA · CalEnviroScreen 5.0</a> · <a className="underline decoration-[#66828B] underline-offset-4 hover:text-[#E4BC83]" target="_blank" rel="noreferrer" href="https://publish.data.ca.gov/dataset/california-county-boundaries-and-identifiers">California geographic boundary data</a>.</p>
       </div>
     </div>

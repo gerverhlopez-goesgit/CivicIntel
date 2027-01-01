@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CoastHome from "./coast/CoastHome";
 
-const title = "CivicIntel | California’s Changing Coast";
+const title = "Civic Intelligence Lab | California’s Changing Coast";
 const description =
   "Compare Ocean Beach project costs and sea level scenarios, view shoreline surveys and cameras, and explore who pays when a coast changes.";
 
