@@ -225,9 +225,9 @@ export default function CoastalCosts() {
           <div className={s.sources}>
             {[
               [
-                "Ocean Beach webcam",
-                "OceanBeach.org · San Francisco",
-                "https://www.oceanbeach.org/webcam.html",
+                "Explore the coastal camera map",
+                "California coast · San Francisco and Pacifica pilot",
+                "/coast/cameras?site=ocean",
               ],
               [
                 "California coastal webcams",

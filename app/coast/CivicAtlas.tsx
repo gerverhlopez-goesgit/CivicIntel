@@ -180,11 +180,11 @@ export default function CivicAtlas({
             <a href={children ? "#atlas" : "#sources"} className={s.under}>
               {children ? "Air quality" : "Sources"}
             </a>
-            <a href={children ? "#cameras" : "#atlas"} className={s.mobileAir + " " + s.under}>
+            <a href={children ? url("/coast/cameras") : "#atlas"} className={s.mobileAir + " " + s.under}>
               {children ? "Coastal cameras" : "Air quality map"}
             </a>
           </nav>
-          <a className={s.primary + " " + s.headerLaunch} href={children ? "#cameras" : "#atlas"}>
+          <a className={s.primary + " " + s.headerLaunch} href={children ? url("/coast/cameras") : "#atlas"}>
             {children ? "Coastal cameras" : "Air quality map"} <Arrow />
           </a>
         </div>

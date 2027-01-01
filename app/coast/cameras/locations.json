@@ -1,0 +1,454 @@
+[
+  {
+    "id": "ca-crescent-city-harbor",
+    "name": "Crescent City Harbor",
+    "provider": "Crescent City Harbor District",
+    "group": "north",
+    "lat": 41.75,
+    "lon": -124.18,
+    "kind": "Harbor",
+    "question": "Follow the edge of the breakwater. How do waves inside the harbor compare with those outside?",
+    "source": "https://www.ccharbor.com/sunset-cam",
+    "links": [
+      {
+        "label": "Crescent City Harbor",
+        "url": "https://www.ccharbor.com/sunset-cam"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-caspar-beach",
+    "name": "Caspar Beach",
+    "provider": "Caspar Beach RV Park",
+    "group": "mendocino",
+    "lat": 39.37,
+    "lon": -123.82,
+    "kind": "Beach",
+    "question": "Look at the width of the sand between the water and the back of the cove. Check the tide before comparing dates.",
+    "source": "https://www.casparbeachrvpark.com/caspar-beach-cam",
+    "links": [
+      {
+        "label": "Caspar Beach",
+        "url": "https://www.casparbeachrvpark.com/caspar-beach-cam"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-point-reyes-beach",
+    "name": "Point Reyes Beach",
+    "provider": "National Park Service",
+    "group": "reyes",
+    "lat": 38.0,
+    "lon": -123.02,
+    "kind": "Beach",
+    "question": "Look north along the beach from the lighthouse visitor center. Compare the bands of wet and dry sand at similar tides.",
+    "source": "https://www.nps.gov/media/webcam/view.htm?id=535B0AAA-9BF1-5B06-C93C9A9D48C36D00",
+    "links": [
+      {
+        "label": "Point Reyes Beach",
+        "url": "https://www.nps.gov/media/webcam/view.htm?id=535B0AAA-9BF1-5B06-C93C9A9D48C36D00"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-historic-lifeboat-station",
+    "name": "Historic Lifeboat Station",
+    "provider": "The Marine Mammal Center",
+    "group": "reyes",
+    "lat": 37.99,
+    "lon": -122.97,
+    "kind": "Cove",
+    "question": "Use the station as a fixed landmark. Does the water look calmer here than on the exposed side of Point Reyes?",
+    "source": "https://www.youtube.com/channel/UCt0HMgEk7r3eoq3GzGeZTtA/live",
+    "links": [
+      {
+        "label": "Historic Lifeboat Station",
+        "url": "https://www.youtube.com/channel/UCt0HMgEk7r3eoq3GzGeZTtA/live"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-seacliff-state-beach",
+    "name": "Seacliff State Beach",
+    "provider": "California State Parks",
+    "group": "monterey",
+    "lat": 36.97,
+    "lon": -121.91,
+    "kind": "Beach",
+    "question": "Look for the stretch of sand between the water and the bluff. Is a continuous walking route visible?",
+    "source": "https://www.parks.ca.gov/?page_id=31191",
+    "links": [
+      {
+        "label": "Seacliff State Beach",
+        "url": "https://www.parks.ca.gov/?page_id=31191"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-monterey-bay",
+    "name": "Monterey Bay",
+    "provider": "Monterey Bay Aquarium",
+    "group": "monterey",
+    "lat": 36.62,
+    "lon": -121.9,
+    "kind": "Bay",
+    "question": "Watch how wind changes the texture of the bay. Check for an off-hours recording before noting the time.",
+    "source": "https://www.montereybayaquarium.org/cams-videos/live-cams/monterey-bay-cam",
+    "links": [
+      {
+        "label": "Monterey Bay",
+        "url": "https://www.montereybayaquarium.org/cams-videos/live-cams/monterey-bay-cam"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-whalers-cove",
+    "name": "Whalers Cove, Point Lobos",
+    "provider": "California State Parks",
+    "group": "monterey",
+    "lat": 36.52,
+    "lon": -121.94,
+    "kind": "Cove",
+    "question": "Compare the sheltered cove with the water beyond the rocks. Use the same camera angle each time.",
+    "source": "https://www.parks.ca.gov/?page_id=31194",
+    "links": [
+      {
+        "label": "Whalers Cove, Point Lobos",
+        "url": "https://www.parks.ca.gov/?page_id=31194"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-big-sur",
+    "name": "Big Sur",
+    "provider": "Nepenthe Restaurant",
+    "group": "central",
+    "lat": 36.23,
+    "lon": -121.76,
+    "kind": "Bluff",
+    "question": "Follow the line of headlands. How far down the coast can you see before fog obscures the view?",
+    "source": "https://www.nepenthe.com/live-weather-cam",
+    "links": [
+      {
+        "label": "Big Sur",
+        "url": "https://www.nepenthe.com/live-weather-cam"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-piedras-blancas-lighthouse",
+    "name": "Piedras Blancas Lighthouse",
+    "provider": "California State Parks",
+    "group": "central",
+    "lat": 35.67,
+    "lon": -121.28,
+    "kind": "Bluff",
+    "question": "Watch where waves break against the rocks. A large splash can reach much farther inland than the tide.",
+    "source": "https://www.parks.ca.gov/?page_id=31196",
+    "links": [
+      {
+        "label": "Piedras Blancas Lighthouse",
+        "url": "https://www.parks.ca.gov/?page_id=31196"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-cayucos-beach",
+    "name": "Cayucos Beach",
+    "provider": "805 Webcams",
+    "group": "central",
+    "lat": 35.45,
+    "lon": -120.91,
+    "kind": "Pier",
+    "question": "Wait for the same camera angle. Compare the waterline against the pier supports across a full set of waves.",
+    "source": "https://805webcams.com/cayucos-beach-pier-california-webcam/",
+    "links": [
+      {
+        "label": "Cayucos Beach",
+        "url": "https://805webcams.com/cayucos-beach-pier-california-webcam/"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-morro-bay-harbor",
+    "name": "Morro Bay Harbor",
+    "provider": "805 Webcams",
+    "group": "central",
+    "lat": 35.37,
+    "lon": -120.86,
+    "kind": "Harbor",
+    "question": "Look for a sheltered patch of water and a stretch exposed to swell. Which features separate them?",
+    "source": "https://805webcams.com/morro-bay-california-harbor/",
+    "links": [
+      {
+        "label": "Morro Bay Harbor",
+        "url": "https://805webcams.com/morro-bay-california-harbor/"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-pismo-beach",
+    "name": "Pismo Beach",
+    "provider": "Pismo Beach Conference and Visitor Bureau",
+    "group": "central",
+    "lat": 35.14,
+    "lon": -120.64,
+    "kind": "Pier",
+    "question": "Look at the beach beside the pier. Compare the visible dry sand when the tide is at a similar height.",
+    "source": "https://experiencepismobeach.com/beach/web-cam/",
+    "links": [
+      {
+        "label": "Pismo Beach",
+        "url": "https://experiencepismobeach.com/beach/web-cam/"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-santa-barbara-waterfront",
+    "name": "Santa Barbara waterfront",
+    "provider": "Visit Santa Barbara",
+    "group": "channel",
+    "lat": 34.4,
+    "lon": -119.69,
+    "kind": "Harbor",
+    "question": "Pick a harbor or beach view from the local directory. Record the specific camera before comparing a second visit.",
+    "source": "https://www.santabarbara.com/community/live-web-cams/",
+    "links": [
+      {
+        "label": "Santa Barbara waterfront",
+        "url": "https://www.santabarbara.com/community/live-web-cams/"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-anacapa-island",
+    "name": "Anacapa Island",
+    "provider": "Channel Islands National Park",
+    "group": "channel",
+    "lat": 34.02,
+    "lon": -119.36,
+    "kind": "Island",
+    "question": "Watch the water beside the landing cove. Which rocks disappear as the waves pass?",
+    "source": "https://www.nps.gov/chis/learn/photosmultimedia/anacapa-landing-cove-webcam.htm",
+    "links": [
+      {
+        "label": "Anacapa Island",
+        "url": "https://www.nps.gov/chis/learn/photosmultimedia/anacapa-landing-cove-webcam.htm"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-santa-monica-pier",
+    "name": "Santa Monica Pier",
+    "provider": "Pacific Park",
+    "group": "south",
+    "lat": 34.01,
+    "lon": -118.5,
+    "kind": "Pier",
+    "question": "Compare the edges of the beach on either side of the pier. Keep the framing and tide as similar as possible.",
+    "source": "https://pacpark.com/santa-monica-pier-live-cams/pier/",
+    "links": [
+      {
+        "label": "Santa Monica Pier",
+        "url": "https://pacpark.com/santa-monica-pier-live-cams/pier/"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-venice-beach",
+    "name": "Venice Beach",
+    "provider": "Westland",
+    "group": "south",
+    "lat": 33.99,
+    "lon": -118.47,
+    "kind": "Beach",
+    "question": "Look for public access paths and dry sand. Can you see the waterline from this angle?",
+    "source": "https://www.westland.net/beachcam/",
+    "links": [
+      {
+        "label": "Venice Beach",
+        "url": "https://www.westland.net/beachcam/"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-aliso-beach",
+    "name": "Aliso Beach",
+    "provider": "The Ranch at Laguna Beach",
+    "group": "south",
+    "lat": 33.51,
+    "lon": -117.75,
+    "kind": "Beach",
+    "question": "Watch how far individual waves run up the sand. Compare several waves before describing the beach.",
+    "source": "https://www.theranchlb.com/beach-cam",
+    "links": [
+      {
+        "label": "Aliso Beach",
+        "url": "https://www.theranchlb.com/beach-cam"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-del-mar",
+    "name": "Del Mar",
+    "provider": "City of Del Mar",
+    "group": "sandiego",
+    "lat": 32.96,
+    "lon": -117.27,
+    "kind": "Beach",
+    "question": "Choose a beach view and look for a fixed access point. Does the tide reach the bottom of the access path?",
+    "source": "https://www.delmar.ca.us/767/Beach-Surf-Cameras",
+    "links": [
+      {
+        "label": "Del Mar",
+        "url": "https://www.delmar.ca.us/767/Beach-Surf-Cameras"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-scripps-pier",
+    "name": "Scripps Pier, La Jolla",
+    "provider": "Scripps Institution of Oceanography",
+    "group": "sandiego",
+    "lat": 32.87,
+    "lon": -117.25,
+    "kind": "Pier",
+    "question": "Choose the view over La Jolla Shores. Follow the breaking waves along the beach and compare them with a second visit.",
+    "source": "https://scripps.ucsd.edu/piercam",
+    "links": [
+      {
+        "label": "Scripps Pier, La Jolla",
+        "url": "https://scripps.ucsd.edu/piercam"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ca-mission-bay",
+    "name": "Mission Bay",
+    "provider": "San Diego Rowing Club",
+    "group": "sandiego",
+    "lat": 32.78,
+    "lon": -117.25,
+    "kind": "Bay",
+    "question": "Compare the sheltered bay with the open coast at Scripps. Wind and swell can look very different in the two views.",
+    "source": "https://www.sandiegorowing.org/weather/",
+    "links": [
+      {
+        "label": "Mission Bay",
+        "url": "https://www.sandiegorowing.org/weather/"
+      }
+    ],
+    "listed": true
+  },
+  {
+    "id": "ocean",
+    "name": "Ocean Beach",
+    "provider": "Surfline",
+    "group": "ocean",
+    "lat": 37.76,
+    "lon": -122.51,
+    "kind": "Beach",
+    "question": "Compare the north and south ends at the same tide. A different beach width in two views can reflect the camera angle.",
+    "source": "https://www.surfline.com/surf-report/central-ocean-beach/638e32a4f052ba4ed06d0e3e",
+    "links": [
+      {
+        "label": "Central",
+        "url": "https://www.surfline.com/surf-report/central-ocean-beach/638e32a4f052ba4ed06d0e3e"
+      },
+      {
+        "label": "North",
+        "url": "https://www.surfline.com/surf-report/north-ocean-beach/5d9b68deab58860001c7359e"
+      },
+      {
+        "label": "South",
+        "url": "https://www.surfline.com/surf-report/south-ocean-beach/5842041f4e65fad6a77087f9"
+      }
+    ],
+    "listed": false
+  },
+  {
+    "id": "funston",
+    "name": "Fort Funston",
+    "provider": "Fellow Feathers of Fort Funston",
+    "group": "funston",
+    "lat": 37.72,
+    "lon": -122.5,
+    "kind": "Bluff",
+    "question": "Look for the bluff top, the beach below and the line of breakers. Mark any features hidden by the viewing angle.",
+    "source": "https://flyfunston.org/",
+    "links": [
+      {
+        "label": "Fort Funston",
+        "url": "https://flyfunston.org/"
+      }
+    ],
+    "listed": false
+  },
+  {
+    "id": "sharp",
+    "name": "Sharp Park Beach",
+    "provider": "PacificaView · David Chamberlin",
+    "group": "sharp",
+    "lat": 37.63,
+    "lon": -122.49,
+    "kind": "Pier",
+    "question": "Use the pier supports as landmarks. Compare the highest wave reach in two intervals at similar tide heights.",
+    "source": "https://pacificaview.net/livecam/",
+    "links": [
+      {
+        "label": "Pier",
+        "url": "https://www.youtube.com/watch?v=4IxmhpXr8QI"
+      },
+      {
+        "label": "Beach",
+        "url": "https://www.youtube.com/watch?v=GBI9sDz71nY"
+      },
+      {
+        "label": "Mori Point",
+        "url": "https://www.youtube.com/watch?v=0NYS-pFW2Y0"
+      },
+      {
+        "label": "Close-up",
+        "url": "https://www.youtube.com/watch?v=sTn-Fc9cfBo"
+      }
+    ],
+    "listed": false
+  },
+  {
+    "id": "linda",
+    "name": "Linda Mar Beach",
+    "provider": "Surfline",
+    "group": "linda",
+    "lat": 37.6,
+    "lon": -122.5,
+    "kind": "Beach",
+    "question": "Look at the beach access points inside the bay. Where is dry sand visible during a full set of waves?",
+    "source": "https://www.surfline.com/surf-report/pacifica-lindamar/5842041f4e65fad6a7708976",
+    "links": [
+      {
+        "label": "Linda Mar",
+        "url": "https://www.surfline.com/surf-report/pacifica-lindamar/5842041f4e65fad6a7708976"
+      }
+    ],
+    "listed": false
+  }
+]
