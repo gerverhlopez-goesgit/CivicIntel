@@ -81,7 +81,15 @@ function Chart() {
           If you’re deciding where to protect a road, the stretch beside it matters more than the
           beach average.
         </p>
-        <a className={a.inlineLink} href="#tide-test">
+        <details>
+          <summary>What is accretion?</summary>
+          <p>
+            When sand builds up, the beach gains sediment. Scientists call that accretion. Waves can
+            also carry sand away, causing erosion.
+          </p>
+          <a href="https://www.usgs.gov/glossary/coasts-glossary">USGS coastal glossary ↗</a>
+        </details>
+        <a className={a.inlineLink} style={{ marginTop: 16 }} href="#tide-test">
           <span className={a.under}>Try the tide experiment</span> ↓
         </a>
       </div>
@@ -201,6 +209,14 @@ function Pixels({ home }: { home: string }) {
         <p className={s.answer} aria-live="polite">
           {observations[idx]}
         </p>
+        <a
+          className={a.inlineLink}
+          style={{ marginBottom: 16 }}
+          href={home + "coast/satellite?site=" + camera[idx]}
+        >
+          <span className={a.under}>Compare the image and its labels</span>
+          <Arrow />
+        </a>
         <a className={a.inlineLink} href={home + "coast/cameras?site=" + camera[idx]}>
           <span className={a.under}>Find cameras at {site.name}</span>
           <Arrow />
@@ -376,6 +392,9 @@ export default function Surveys({ standalone = false }: { standalone?: boolean }
             Civic Intelligence Lab
           </a>
           <nav aria-label="Surveys">
+            <a className={a.under} href={home + "coast/satellite"}>
+              Satellite
+            </a>
             <a className={a.under} href="#sites">
               Study sites
             </a>

@@ -230,6 +230,11 @@ export default function CoastalCosts() {
                 "/coast/surveys",
               ],
               [
+                "Compare satellite images",
+                "San Francisco and Pacifica · 2023 and 2026",
+                "/coast/satellite",
+              ],
+              [
                 "Explore the coastal camera map",
                 "California coast · San Francisco and Pacifica pilot",
                 "/coast/cameras?site=ocean",
