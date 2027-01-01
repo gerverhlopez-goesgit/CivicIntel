@@ -36,6 +36,9 @@ const labSections = {
   ],
   air: [
     ["County map", "#map"],
+    ["Two quick experiments", "#learn"],
+    ["Your community", "#community"],
+    ["County data", "#counties"],
     ["About the data", "#methods"],
   ],
   economics: [
@@ -138,7 +141,7 @@ const coast: Destination[] = [
 const pollution: Destination[] = [
   {
     page: "air",
-    name: "California air quality",
+    name: "California Pollution Atlas",
     path: "/pollution",
     hint: "Compare counties on the map",
   },
