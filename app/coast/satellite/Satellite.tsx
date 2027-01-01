@@ -266,8 +266,8 @@ export default function Satellite({ standalone = false }: { standalone?: boolean
                 aria-label={
                   site.name +
                   ", north up. " +
-                  (zoom ? "One" : "Two") +
-                  " kilometers on each side. " +
+                  (zoom ? "One kilometer" : "Two kilometers") +
+                  " on each side. " +
                   (mode
                     ? "Natural color for October 2023 and 2026."
                     : "Natural color and classification, " + dates[year] + ".")
@@ -447,6 +447,7 @@ export default function Satellite({ standalone = false }: { standalone?: boolean
               fixed reference height. A bluff needs a separate record of its edge.
             </p>
             <div className={s.refs}>
+              <a href={home + "coast/shoreline"}>Explore seven shorelines →</a>
               <a href={home + "coast/surveys"}>Ocean Beach historical surveys →</a>
               <a href="https://www.usgs.gov/glossary/coasts-glossary">USGS coastal glossary ↗</a>
             </div>

@@ -412,6 +412,9 @@ export default function Surveys({ standalone = false }: { standalone?: boolean }
       </header>
       <main id="story" className={a.container}>
         <Chart />
+        <a className={a.inlineLink} style={{marginTop:24}} href={home+"coast/shoreline?site=ocean"}>
+          <span className={a.under}>Compare seven California beaches</span><Arrow/>
+        </a>
         <Experiment />
         <Pixels home={home} />
         <Archive />

@@ -230,6 +230,11 @@ export default function CoastalCosts() {
                 "/coast/surveys",
               ],
               [
+                "How far has the shoreline moved?",
+                "Seven beaches · Humboldt to San Diego",
+                "/coast/shoreline",
+              ],
+              [
                 "Compare satellite images",
                 "San Francisco and Pacifica · 2023 and 2026",
                 "/coast/satellite",
