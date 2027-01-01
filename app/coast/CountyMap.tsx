@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import geo from "./california-map.json";
 import snapshot from "./county-snapshot.json";
-import { Chevron, Crosshair } from "./Graphics";
+import h from "./home.module.css";
+import { Arrow, Chevron, Crosshair } from "./Graphics";
 import s from "./atlas.module.css";
 
 type Layer = "pm25" | "pollutionPercentile" | "counties";
@@ -57,7 +58,13 @@ const zoomSteps = [1, 1.5, 2.25, 3.5];
 const initial = geo.counties.findIndex((c) => c.name === "Alameda");
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
-export default function CountyMap({ standalone }: { standalone: boolean }) {
+export default function CountyMap({
+  standalone,
+  preview = false,
+}: {
+  standalone: boolean;
+  preview?: boolean;
+}) {
   const [rows, setRows] = useState<Reading[]>(cached);
   const [phase, setPhase] = useState<Phase>("snapshot");
   const [attempt, setAttempt] = useState(0);
@@ -143,9 +150,9 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
   const legendWidth = metric ? 100 / metric.colors.length : 0;
 
   return (
-    <section id="atlas" className={s.atlas} aria-label="California county atlas">
-      <div className={s.toolbar}>
-        <label className={s.countySelector}>
+    <section id="atlas" className={preview ? h.air : s.atlas} aria-label="California county atlas">
+      <div className={preview ? h.airContent : s.toolbar}>
+        <label className={preview ? h.place : s.countySelector}>
           <svg
             aria-hidden="true"
             width="18"
@@ -158,7 +165,7 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
             <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
             <circle cx="12" cy="10" r="2.8" />
           </svg>
-          <span>{geo.counties[selection].name} County</span>
+          <span aria-hidden="true">{geo.counties[preview ? active : selection].name} County</span>
           <Chevron />
           <select
             aria-label="Select a county"
@@ -175,7 +182,20 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
             ))}
           </select>
         </label>
-        <label className={s.layerSelector}>
+        {preview && (
+          <div className={h.readout}>
+            <strong>
+              {layer === "counties"
+                ? "58"
+                : value === null
+                  ? "No data"
+                  : value.toFixed(layer === "pm25" ? 2 : 1)}
+            </strong>
+            {value !== null && <span>{layer === "pm25" ? " µg/m³" : " / 100"}</span>}
+            {layer === "counties" && <span> counties</span>}
+          </div>
+        )}
+        <label className={preview ? h.metric : s.layerSelector}>
           <svg
             aria-hidden="true"
             width="16"
@@ -187,7 +207,10 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
           >
             <path d="m2 6 8-4 8 4-8 4zM2 10l8 4 8-4M2 14l8 4 8-4" />
           </svg>
-          <span>{metric?.title ?? "Counties"}</span>
+          <span>
+            {metric?.title ?? "Counties"}
+            {preview && layer === "pm25" ? " · 2022–2024" : ""}
+          </span>
           <Chevron />
           <select
             aria-label="Map layer"
@@ -202,8 +225,27 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
             <option value="counties">Counties</option>
           </select>
         </label>
+        {preview && (
+          <>
+            <p>
+              {layer === "pm25"
+                ? "Average fine particle exposure, weighted by population. The estimate excludes wildfire smoke days."
+                : layer === "counties"
+                  ? "Select a county, then switch to PM2.5 or pollution burden to see the local estimate."
+                  : "Average pollution burden percentile across census tracts, weighted by population. A higher value indicates greater burden."}
+            </p>
+            <a
+              className={h.link}
+              href={
+                "/pollution/economics?county=" + encodeURIComponent(geo.counties[selection].name)
+              }
+            >
+              Try the county calculator <Arrow />
+            </a>
+          </>
+        )}
       </div>
-      <div ref={stage} className={s.stage}>
+      <div ref={stage} className={s.stage + (preview ? " " + h.map : "")}>
         <svg
           role="img"
           aria-label={`California, 58 counties. ${point.name} County. Select a county from the menu to move the marker.`}
@@ -284,27 +326,31 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
           />
         </svg>
         <svg aria-hidden="true" className={s.leader} viewBox={`0 0 ${width} ${height}`}>
-          <path
-            d={`M${x} ${y} L${labelEdge + (toRight ? -12 : 12)} ${top + 40} H${labelEdge}`}
-            stroke="#334155"
-            strokeWidth="1.25"
-            fill="none"
-          />
+          {!preview && (
+            <path
+              d={`M${x} ${y} L${labelEdge + (toRight ? -12 : 12)} ${top + 40} H${labelEdge}`}
+              stroke="#334155"
+              strokeWidth="1.25"
+              fill="none"
+            />
+          )}
           <circle cx={x} cy={y} r="6.5" fill="#C84B31" stroke="white" strokeWidth="2.5" />
         </svg>
-        <div className={s.callout} style={{ top, left, width: labelWidth }}>
-          <span>{point.name} County</span>
-          <strong>
-            {metric === null
-              ? "California"
-              : value === null
-                ? "No data"
-                : value.toFixed(layer === "pm25" ? 2 : 1)}
-            {metric !== null && value !== null && (
-              <small>{layer === "pm25" ? " µg/m³" : " / 100"}</small>
-            )}
-          </strong>
-        </div>
+        {!preview && (
+          <div className={s.callout} style={{ top, left, width: labelWidth }}>
+            <span>{point.name} County</span>
+            <strong>
+              {metric === null
+                ? "California"
+                : value === null
+                  ? "No data"
+                  : value.toFixed(layer === "pm25" ? 2 : 1)}
+              {metric !== null && value !== null && (
+                <small>{layer === "pm25" ? " µg/m³" : " / 100"}</small>
+              )}
+            </strong>
+          </div>
+        )}
         <div className={s.zoom}>
           <button
             type="button"
@@ -312,7 +358,9 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
             aria-label="Zoom in"
             onClick={() => setZoom((z) => Math.min(3, z + 1))}
           >
-            +
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1 8h14M8 1v14" fill="none" stroke="currentColor" strokeWidth="1.7" />
+            </svg>
           </button>
           <button
             type="button"
@@ -320,7 +368,9 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
             aria-label="Zoom out"
             onClick={() => setZoom((z) => Math.max(0, z - 1))}
           >
-            −
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1 8h14" stroke="currentColor" strokeWidth="1.7" />
+            </svg>
           </button>
           <button
             type="button"
@@ -357,18 +407,52 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
           </div>
         )}
       </div>
-      <div className={s.mapFooter}>
-        <span>
-          {layer === "pm25"
-            ? "PM2.5 · 2022–2024"
-            : layer === "counties"
-              ? "California · 58 counties"
-              : "CalEnviroScreen 5.0"}
-        </span>
-        <a href="#data" className={s.under}>
-          Data sources
-        </a>
-      </div>
+      {preview ? (
+        <details className={h.data} id="data">
+          <summary>
+            Data and methods <Chevron />
+          </summary>
+          <div id="methods">
+            <p>
+              Each census tract contributes to the county average in proportion to its population. A
+              county average can hide differences between neighborhoods. The map shows historical
+              estimates.
+            </p>
+            <p>
+              CalEnviroScreen 5.0 · California OEHHA. County calculations by Civic Intelligence Lab.
+              The CSV contains the snapshot saved on{" "}
+              <time dateTime={snapshot.retrieved}>{snapshot.retrieved}</time>. Map boundaries from{" "}
+              <a href="https://github.com/topojson/us-atlas">US Atlas</a> and{" "}
+              <a href="https://github.com/topojson/world-atlas">World Atlas</a>.
+            </p>
+            <div className={h.ctas}>
+              <a
+                className={h.link}
+                href="/coast/indicators.csv"
+                download="CivicIntel_County_Indicators_2026-12-31.csv"
+              >
+                Download county CSV <Arrow />
+              </a>
+              <a className={h.link} href={snapshot.source}>
+                Source CSV <Arrow up />
+              </a>
+            </div>
+          </div>
+        </details>
+      ) : (
+        <div className={s.mapFooter}>
+          <span>
+            {layer === "pm25"
+              ? "PM2.5 · 2022–2024"
+              : layer === "counties"
+                ? "California · 58 counties"
+                : "CalEnviroScreen 5.0"}
+          </span>
+          <a href="#data" className={s.under}>
+            Data sources
+          </a>
+        </div>
+      )}
       <span className={s.sr} aria-live="polite">
         {geo.counties[selection].name} County.{" "}
         {layer === "counties"
@@ -376,8 +460,8 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
           : `${layers[layer].title} ${rows[selection][layer] ?? "unavailable"} ${layers[layer].unit}`}
       </span>
       {phase === "offline" && (
-        <p className={s.warning} role="status">
-          API unavailable. Showing saved county values.{" "}
+        <p className={preview ? h.warning : s.warning} role="status">
+          Showing saved county values. The data service is unavailable.{" "}
           <button
             onClick={() => {
               setPhase("checking");
@@ -389,7 +473,7 @@ export default function CountyMap({ standalone }: { standalone: boolean }) {
         </p>
       )}
       {phase === "checking" && (
-        <p className={s.warning} role="status">
+        <p className={preview ? h.warning : s.warning} role="status">
           Checking for updates…
         </p>
       )}

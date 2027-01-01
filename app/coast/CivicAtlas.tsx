@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CoastStudy, { CoastFigure } from "./CoastStudy";
 import CoastHeader from "./CoastHeader";
 import CountyMap from "./CountyMap";
@@ -40,10 +40,7 @@ const networks = [
     title: "The Politics of Sugar",
     tag: "Political economy",
     summary: "Who benefits from U.S. sugar policy, and who pays more?",
-    ratio: "16:9",
-    subject: "Sugarcane fields or a sugar refinery",
-    src: "",
-    alt: "",
+    facts: ["U.S. policy", "Federal records"],
   },
   {
     slug: "homelessness",
@@ -51,21 +48,12 @@ const networks = [
     tag: "Institutions",
     summary:
       "See which agencies fund homelessness services in Alameda County and who provides them.",
-    ratio: "4:5",
-    subject: "Alameda County housing or public infrastructure",
-    src: "",
-    alt: "",
+    facts: ["Alameda County", "Public records"],
   },
 ];
 
 const filters = ["All", "Economy", "Environment", "Institutions"] as const;
-export default function CivicAtlas({
-  standalone = false,
-  children,
-}: {
-  standalone?: boolean;
-  children?: ReactNode;
-}) {
+export default function CivicAtlas({ standalone = false }: { standalone?: boolean }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
   const dialog = useRef<HTMLDialogElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -127,32 +115,32 @@ export default function CivicAtlas({
       <a className={s.skip} href="#main">
         Skip to content
       </a>
-      <CoastHeader page={children ? "home" : "coast"} standalone={standalone} />
+      <CoastHeader page="coast" standalone={standalone} />
 
       <main id="main">
         <section id="main-content" className={s.hero} aria-labelledby="hero-title">
           <div className={s.container + " " + s.split}>
             <div className={s.intro}>
               <span className={s.status}>
-                <i aria-hidden="true" /> Shoreline history <b aria-hidden="true">·</b>{" "}
-                <span>7 beaches</span>
+                <i aria-hidden="true" />
+                San Francisco · Ocean Beach
               </span>
-              <h1 id="hero-title">
-                California’s
-                <br />
-                changing <span>coast.</span>
-              </h1>
+              <h1 id="hero-title">What does coastal protection cost?</h1>
               <p>
-                Compare shoreline changes at seven beaches from Humboldt to San Diego.
-                See what San Francisco is spending to protect Ocean Beach.
+                Compare San Francisco’s budget with what the city has spent. Test five local sea
+                level scenarios through 2100.
               </p>
               <div className={s.coastActions}>
-                <a className={s.primary} href={url("/coast/shoreline")}>
-                  Explore shoreline map <Arrow />
+                <a className={s.primary} href="#costs">
+                  Compare project costs <Arrow />
                 </a>
                 <div>
-                  <a className={s.under} href="#costs">Project costs ↓</a>
-                  <a className={s.under} href="#sea-level">Sea level scenarios ↓</a>
+                  <a className={s.under} href={url("/coast/shoreline?site=ocean")}>
+                    Ocean Beach map <Arrow />
+                  </a>
+                  <a className={s.under} href="#sea-level">
+                    Sea level scenarios <Arrow />
+                  </a>
                 </div>
               </div>
             </div>
@@ -161,7 +149,6 @@ export default function CivicAtlas({
         </section>
         <div className={s.container}>
           <CoastStudy standalone={standalone} />
-          {children}
           <section
             id="research"
             data-reveal=""
@@ -170,7 +157,7 @@ export default function CivicAtlas({
           >
             <span id="projects" className={s.alias} />
             <div className={s.sectionHead}>
-              <h2 id="research-title">Research modules</h2>
+              <h2 id="research-title">Explore the research</h2>
               <div role="group" aria-label="Filter research" className={s.filters}>
                 {filters.map((name) => (
                   <button
@@ -192,16 +179,16 @@ export default function CivicAtlas({
                   onClick={() => dialog.current?.showModal()}
                   aria-haspopup="dialog"
                   className={s.module + " " + s.urban}
-                  aria-label="Launch module — Quantifying Welfare"
+                  aria-label="Compare living costs"
                 >
                   <City />
                   <span className={s.blueTag}>Urban economics</span>
-                  <span className={s.moduleTitle}>Quantifying Welfare</span>
+                  <span className={s.moduleTitle}>Compare living costs</span>
                   <span className={s.moduleText}>
                     Where would you have more left after housing and transportation?
                   </span>
                   <span className={s.launch}>
-                    <span className={s.under}>Launch module</span> <Arrow />
+                    <span className={s.under}>Open calculator</span> <Arrow />
                   </span>
                 </button>
               )}
@@ -209,16 +196,16 @@ export default function CivicAtlas({
                 <a
                   href={url("/pollution/economics")}
                   className={s.module + " " + s.eco}
-                  aria-label="Launch module — Pollution Economics"
+                  aria-label="Explore pollution economics"
                 >
                   <Contours />
                   <span className={s.greenTag}>Environmental economics</span>
-                  <span className={s.moduleTitle}>Pollution Economics</span>
+                  <span className={s.moduleTitle}>Pollution economics</span>
                   <span className={s.moduleText}>
                     Estimate the health benefits if PM2.5 fell in your county.
                   </span>
                   <span className={s.launch}>
-                    <span className={s.under}>Launch module</span> <Arrow />
+                    <span className={s.under}>Open calculator</span> <Arrow />
                   </span>
                 </a>
               )}
@@ -231,17 +218,6 @@ export default function CivicAtlas({
                       className={s.network + " " + (i === 0 ? s.sugar : s.housing)}
                       id={i === 0 ? "sugar-study" : "housing"}
                     >
-                      <div data-ratio={n.ratio} className={s.photo}>
-                        {n.src ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={n.src} alt={n.alt || n.subject} loading="lazy" />
-                        ) : (
-                          <>
-                            <span>{n.ratio}</span>
-                            <span>{n.subject}</span>
-                          </>
-                        )}
-                      </div>
                       <div className={s.networkText}>
                         <span className={s.eyebrow}>{n.tag}</span>
                         <h3>
@@ -250,6 +226,7 @@ export default function CivicAtlas({
                           </a>
                         </h3>
                         <p>{n.summary}</p>
+                        <div className={s.counts}>{n.facts.join(" · ")}</div>
                         <div className={s.networkLinks}>
                           <a
                             className={s.inlineLink}
@@ -280,7 +257,7 @@ export default function CivicAtlas({
           >
             <span id="emerging-investigations" className={s.alias} />
             <div className={s.sectionHead}>
-              <h2 id="investigations-title">Investigations in progress</h2>
+              <h2 id="investigations-title">Proposed investigations</h2>
               <a className={s.inlineLink} href={url("/investigations")}>
                 <span className={s.under}>All investigations</span> <Arrow up />
               </a>
@@ -387,7 +364,7 @@ export default function CivicAtlas({
           </div>
         </div>
         <div className={s.container + " " + s.footLine}>
-          <span>© 2026 Civic Intelligence Lab</span>
+          <span>Research and graphics by Civic Intelligence Lab</span>
           <nav aria-label="Footer">
             <a href={url("/coast/shoreline")} className={s.under}>
               Shoreline map

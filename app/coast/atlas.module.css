@@ -12,14 +12,18 @@
 }
 
 .page {
-  --paper: #f9f9f7;
+  --paper: #f8f7f4;
   --card: #fff;
-  --line: #e4e4e0;
-  --ink: #111827;
-  --secondary: #4b5563;
-  --cobalt: #1e3a8a;
-  --pine: #1b4332;
-  --rust: #c84b31;
+  --line: #e2e4e9;
+  --ink: #17202b;
+  --secondary: #515c68;
+  --cobalt: #19395d;
+  --pine: #214e3e;
+  --navy: #19395d;
+  --teal: #208271;
+  --poppy: #d95d39;
+  --rust: #be482b;
+  font-variant-numeric: tabular-nums;
   --rust-ink: #a83b26;
   --mono: "Atlas Plex", "Courier New", monospace;
   --sans: "Atlas Inter", Inter, Arial, sans-serif;
@@ -234,17 +238,14 @@
 .hero {
   position: relative;
   border-bottom: 1px solid var(--line);
-  background-color: var(--paper);
-  background-image: radial-gradient(circle, #e4e4e0 0.85px, transparent 1.05px);
-  background-position: center;
-  background-size: 24px 24px;
+  background: var(--paper);
 }
 .split {
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.018fr);
   gap: clamp(34px, 4.1vw, 66px);
-  padding-block: clamp(80px, 5.65vw, 108px);
+  padding-block: clamp(36px, 4vw, 58px);
 }
 .intro {
   min-width: 0;
@@ -255,7 +256,6 @@
 .blueTag,
 .greenTag,
 .mapFooter > span,
-.photo > span:first-child,
 .legend > span {
   font: 500 0.72rem/1.45 var(--mono);
   letter-spacing: 0.08em;
@@ -272,9 +272,9 @@
 .status {
   padding: 6px 12px;
   gap: 9px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  color: #354155;
+  background: #eaf2ec;
+  border: 1px solid #cfdfd4;
+  color: var(--pine);
   letter-spacing: 0.07em;
 }
 .status span {
@@ -288,17 +288,7 @@
   height: 7px;
   width: 7px;
   border-radius: 50%;
-  background: #10b981;
-  animation: beat 2.6s ease-in-out infinite;
-}
-@keyframes beat {
-  0%,
-  100% {
-    transform: scale(0.92);
-  }
-  50% {
-    transform: scale(1.18);
-  }
+  background: #28775e;
 }
 .intro h1 {
   font-size: clamp(3.25rem, 4.68vw, 4.25rem);
@@ -309,7 +299,7 @@
   text-wrap: balance;
 }
 .intro h1 span {
-  color: var(--rust);
+  color: var(--ink);
   white-space: nowrap;
 }
 .intro p {
@@ -498,7 +488,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.025em;
   text-transform: none;
-  color: #354155;
+  color: var(--pine);
 }
 .ramp {
   display: flex;
@@ -518,7 +508,7 @@
   top: 4px;
   transform: translateX(-50%);
   font: 500 0.6875rem/1.05 var(--mono);
-  color: #354155;
+  color: var(--pine);
 }
 .mapFooter {
   padding: 12px 17px;
@@ -548,7 +538,7 @@
 
 /* Research */
 .section {
-  padding-top: clamp(80px, 6vw, 96px);
+  padding-top: 64px;
   position: relative;
 }
 .alias {
@@ -714,51 +704,6 @@
 .housing {
   grid-column: span 5;
 }
-.photo {
-  display: grid;
-  place-items: center;
-  position: relative;
-  flex: none;
-  overflow: hidden;
-  background: #e5e5e5;
-  color: var(--secondary);
-  text-align: center;
-  line-height: 1.4;
-  font-size: 0.875rem;
-  padding: 22px;
-  align-self: center;
-}
-.photo[data-ratio="16:9"] {
-  aspect-ratio: 16/9;
-  width: 50%;
-}
-.photo[data-ratio="4:5"] {
-  aspect-ratio: 4/5;
-  width: 40%;
-}
-@media (min-width: 1051px) {
-  .network {
-    padding: 18px 0 18px 18px;
-  }
-  .photo {
-    border-radius: 7px;
-  }
-  .networkText {
-    padding-block: 6px;
-  }
-}
-.photo span:first-child {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-}
-.photo img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-}
 .networkText {
   flex: 1;
   display: flex;
@@ -795,9 +740,6 @@
 .bento[data-filter="Institutions"] .housing {
   grid-column: span 7;
 }
-.bento[data-filter="Institutions"] .photo {
-  width: 32%;
-}
 .bento[data-filter="Environment"] .module {
   grid-column: span 7;
 }
@@ -830,7 +772,7 @@
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 8%;
-  margin-bottom: clamp(80px, 6vw, 96px);
+  margin-bottom: 64px;
 }
 .methods h2,
 .methods h3 {
@@ -1108,25 +1050,11 @@
     flex-direction: column;
     align-content: start;
   }
-  .sugar .photo,
-  .bento[data-filter="Institutions"] .photo,
-  .housing .photo {
-    width: 100%;
-  }
   .housing {
     display: flex;
     flex-direction: row;
     padding-left: 15px;
     gap: 0;
-  }
-  .housing .photo {
-    border-radius: 7px;
-  }
-  .housing .photo {
-    width: 42%;
-  }
-  .bento[data-filter="Institutions"] .photo {
-    width: 40%;
   }
   .study {
     grid-template-columns: 1.35fr 2.35fr auto;
@@ -1227,10 +1155,6 @@
     padding-left: 0;
     padding-top: 16px;
   }
-  .housing .photo {
-    width: 100%;
-    max-width: 240px;
-  }
   .bento[data-filter="Institutions"] .housing {
     grid-column: 1/-1;
     flex-direction: row;
@@ -1282,7 +1206,7 @@
   .split {
     grid-template-columns: minmax(0, 1fr);
     gap: 38px;
-    padding-block: 58px 80px;
+    padding-block: 36px 40px;
   }
   .intro h1 {
     font-size: clamp(2.625rem, 8.4vw, 3.9rem);
@@ -1305,7 +1229,7 @@
     height: clamp(310px, 70vw, 380px);
   }
   .section {
-    padding-top: 80px;
+    padding-top: 50px;
   }
   .sectionHead {
     gap: 14px;
@@ -1341,9 +1265,6 @@
     flex-direction: row;
     padding: 12px 0 12px 12px;
   }
-  .housing .photo {
-    width: 40%;
-  }
   .housing .networkLinks {
     flex-direction: row;
   }
@@ -1365,7 +1286,7 @@
   .methods {
     grid-template-columns: 100%;
     gap: 46px;
-    margin-bottom: 80px;
+    margin-bottom: 50px;
   }
   .data {
     padding: 32px 0 0;
@@ -1455,14 +1376,6 @@
     display: flex;
     flex-direction: column;
     padding: 0;
-  }
-  .housing .photo {
-    border-radius: 0;
-  }
-  .housing .photo,
-  .bento[data-filter="Institutions"] .photo {
-    width: 100%;
-    max-width: 100%;
   }
   .dataActions {
     gap: 14px;
@@ -1575,9 +1488,10 @@
   grid-template-columns: 0.94fr 1.06fr;
 }
 .intro h1 {
-  font-size: clamp(2.75rem, 5.15vw, 4.85rem);
-  letter-spacing: -0.042em;
-  line-height: 1.08;
+  font-size: clamp(2.7rem, 4.85vw, 4.6rem);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  margin: 17px 0;
 }
 .intro p {
   max-width: 43ch;
@@ -2008,16 +1922,62 @@
   gap: 8px 22px;
   flex-wrap: wrap;
   color: var(--cobalt);
-  font-size: .91rem;
+  font-size: 0.91rem;
   font-weight: 580;
 }
 .coastActions > div a:hover {
   color: var(--rust-ink);
 }
 @media (max-width: 520px) {
-  .coastActions > a { width: 100%; }
-  .coastActions > div { width: 100%; justify-content: space-between; font-size: .85rem; gap: 8px; }
+  .coastActions > a {
+    width: 100%;
+  }
+  .coastActions > div {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    gap: 8px;
+  }
 }
 @media (max-width: 365px) {
-  .coastActions > div { font-size: .78rem; }
+  .coastActions > div {
+    font-size: 0.78rem;
+  }
+}
+
+.counts {
+  font: 500 0.79rem/1.45 var(--mono);
+  color: var(--pine);
+  margin: 0 0 14px;
+}
+.bento .network {
+  padding: 0;
+  grid-column: span 6;
+}
+.bento .networkText {
+  width: 100%;
+  max-width: none;
+  padding: 28px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  min-width: 0;
+}
+.bento .networkLinks {
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+.page .sectionHead h2 {
+  font-size: clamp(1.75rem, 2.6vw, 2.55rem);
+  font-weight: 685;
+  letter-spacing: -0.045em;
+}
+@media (max-width: 760px) {
+  .bento .networkText {
+    padding: 22px;
+  }
+  .page .split {
+    padding-block: 32px;
+    gap: 24px;
+  }
 }

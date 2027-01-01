@@ -191,12 +191,8 @@ export default function Satellite({ standalone = false }: { standalone?: boolean
       <main className={a.container}>
         <section className={s.hero} id="compare">
           <div className={s.intro}>
-            <div className={s.micro}>
-              California coast <b>/</b> Sentinel-2
-            </div>
-            <h1>
-              Where does the <span>beach end?</span>
-            </h1>
+            <div className={s.micro}>Sentinel-2 · 4 sites</div>
+            <h1>Where does the beach end?</h1>
             <p className={s.lead}>
               Drag the divider to compare{" "}
               {mode

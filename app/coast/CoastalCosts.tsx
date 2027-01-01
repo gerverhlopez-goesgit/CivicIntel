@@ -152,11 +152,7 @@ export default function CoastalCosts() {
   const topic = topics[current];
   return (
     <>
-      <section className={a.section} id="coastal-costs" aria-labelledby="who-pays" data-reveal="">
-        <div className={a.sectionHead}>
-          <h2 id="who-pays">Who pays when the shoreline moves?</h2>
-          <span className={a.eyebrow}>Research questions</span>
-        </div>
+      <div>
         <div className={s.box}>
           <div className={s.visual}>
             <div className={s.scene}>
@@ -206,8 +202,8 @@ export default function CoastalCosts() {
             </div>
           </div>
         </div>
-      </section>
-      <section id="cameras" className={a.section} data-reveal="" aria-labelledby="observations">
+      </div>
+      <section id="cameras" className={a.section} aria-labelledby="observations">
         <div className={s.field}>
           <div>
             <span className={a.eyebrow}>Ocean Beach · San Francisco</span>
@@ -251,9 +247,12 @@ export default function CoastalCosts() {
               ],
               ["221 shoreline surveys", "USGS · Ocean Beach · 2004–2021", sources.surveys],
             ].map(([name, publisher, href]) => (
-              <a key={name} href={href}
+              <a
+                key={name}
+                href={href}
                 target={href.startsWith("/") ? undefined : "_blank"}
-                rel={href.startsWith("/") ? undefined : "noopener noreferrer"}>
+                rel={href.startsWith("/") ? undefined : "noopener noreferrer"}
+              >
                 <span>
                   <strong className={a.under}>{name}</strong>
                   <small>{publisher}</small>
@@ -286,8 +285,8 @@ export default function CoastalCosts() {
             </p>
             <p>
               We’ll report how the comparison changes with the discount rate and who pays under each
-              option. The project accounts above show spending and forecasts. They cannot tell us
-              how much damage the city would avoid.
+              option. The project accounts show spending and forecasts. They cannot tell us how much
+              damage the city would avoid.
             </p>
           </details>
         </div>

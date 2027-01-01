@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import CivicAtlas from "./coast/CivicAtlas";
-import CoastalCosts from "./coast/CoastalCosts";
+import CoastHome from "./coast/CoastHome";
 
 const title = "CivicIntel | California’s Changing Coast";
 const description =
@@ -22,9 +21,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return (
-    <CivicAtlas>
-      <CoastalCosts />
-    </CivicAtlas>
-  );
+  return <CoastHome />;
 }

@@ -5,7 +5,52 @@ import { Mark } from "./Graphics";
 import a from "./atlas.module.css";
 import s from "./coastHeader.module.css";
 
+const labSections = {
+  about: [
+    ["Mission", "#mission"],
+    ["Team", "#team"],
+    ["Research process", "#approach"],
+    ["Principles", "#principles"],
+    ["Projects", "#work"],
+  ],
+  investigations: [
+    ["Research questions", "#investigation-cards"],
+    ["Published projects", "/#research"],
+  ],
+  sugar: [
+    ["Network", "#network"],
+    ["Policy timeline", "#history"],
+    ["Economic costs", "#impact"],
+    ["Sources", "#methods"],
+    ["Consumer behavior", "#behavior"],
+  ],
+  housing: [
+    ["Funding", "#funding"],
+    ["Institutions", "#institutions"],
+    ["Methods", "#methods"],
+    ["Sources", "#sources"],
+  ],
+  air: [
+    ["County map", "#map"],
+    ["Methods", "#methods"],
+  ],
+  economics: [
+    ["Calculator", "#calculator"],
+    ["Methods", "#methods"],
+  ],
+  sugarNet: [
+    ["Network controls", "#graph"],
+    ["Reading the data", "#guide"],
+  ],
+  housingNet: [
+    ["Network controls", "#graph"],
+    ["Reading the data", "#guide"],
+  ],
+} as const;
+export type LabPage = keyof typeof labSections;
+
 const sections = {
+  ...labSections,
   home: [
     ["Project costs", "#costs"],
     ["Sea level scenarios", "#sea-level"],
@@ -53,16 +98,27 @@ export default function CoastHeader({ page, standalone, cameraSite }: Props) {
   const prefix = standalone ? "https://civicintel.world" : "";
   const home = page === "home" ? "" : prefix + "/";
   const study = page === "coast" ? "" : home;
-  const links = [
-    ["surveys", "Surveys", prefix + "/coast/surveys"],
-    ["satellite", "Satellite", prefix + "/coast/satellite"],
-    [
-      "cameras",
-      "Coastal cameras",
-      prefix + "/coast/cameras" + (cameraSite ? "?site=" + encodeURIComponent(cameraSite) : ""),
-    ],
-    ["research", "Research", study + "#research"],
+  const inLab = Object.hasOwn(labSections, page);
+  const lab = [
+    ["air", "Air quality", "/pollution"],
+    ["economics", "Pollution economics", "/pollution/economics"],
+    ["sugar", "Sugar policy", "/projects/sugar-power"],
+    ["housing", "Homelessness", "/projects/homelessness"],
+    ["investigations", "Investigations", "/investigations"],
+    ["about", "About", "/about"],
   ];
+  const links = inLab
+    ? [["coast", "Coast", "/coast"], ["research", "Research", "/#research"], ...lab.slice(-2)]
+    : [
+        ["surveys", "Surveys", prefix + "/coast/surveys"],
+        ["satellite", "Satellite", prefix + "/coast/satellite"],
+        [
+          "cameras",
+          "Coastal cameras",
+          prefix + "/coast/cameras" + (cameraSite ? "?site=" + encodeURIComponent(cameraSite) : ""),
+        ],
+        ["research", "Research", study + "#research"],
+      ];
   useEffect(() => {
     const closeOutside = (event: Event) => {
       const el = menu.current;
@@ -160,6 +216,14 @@ export default function CoastHeader({ page, standalone, cameraSite }: Props) {
                   {label}
                 </a>
               ))}
+              <div className={s.label}>Explore the lab</div>
+              {(inLab ? lab.slice(0, 4) : [["coast", "Ocean Beach study", "/coast"], ...lab]).map(
+                ([id, label, path]) => (
+                  <a key={id} href={prefix + path} aria-current={id === page ? "page" : undefined}>
+                    {label}
+                  </a>
+                ),
+              )}
               {page !== "home" && (
                 <a className={s.home} href={home + "#coastal-costs"}>
                   Who pays?

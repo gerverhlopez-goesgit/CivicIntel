@@ -44,7 +44,7 @@
 }
 .wide a[aria-current],
 .smallLinks a[aria-current] {
-  text-decoration: underline 2px #c84b31;
+  text-decoration: underline 2px var(--poppy);
   text-underline-offset: 6px;
   font-weight: 650;
 }
@@ -91,6 +91,7 @@
   width: 100%;
   white-space: normal;
 }
+.popover a[aria-current],
 .popover a:hover,
 .popover a:focus-visible {
   background: #eff5ff;

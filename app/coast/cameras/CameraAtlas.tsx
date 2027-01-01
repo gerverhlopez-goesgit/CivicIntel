@@ -5,6 +5,7 @@ import CoastHeader from "../CoastHeader";
 import { Arrow } from "../Graphics";
 import { sources } from "../coastData";
 import CoastArt from "../CoastArt";
+import relief from "../shoreline/media/relief.webp";
 import sites from "./locations.json";
 import outline from "./outline.json";
 import a from "../atlas.module.css";
@@ -42,7 +43,7 @@ const areas = groups.map(([id, name, y, x]) => ({
 const areaOf = (site: Site) => areas.find((area) => area.id === site.group)!;
 const pos = (site: Site) =>
   site.listed
-    ? [(site.lon + 129.05) * 35.1, (42.88 - site.lat) * 46.5]
+    ? [18 + (site.lon + 129.05) * 35.1, (42.88 - site.lat) * 46.5]
     : [280 + (site.lon + 122.5) * 1690, (37.81 - site.lat) * 2140];
 
 // IDs returned by YouTube oEmbed for operator-listed cameras at the last review.
@@ -174,25 +175,18 @@ function MapPanel({ site, choose }: { site: Site; choose: (s: Site) => void }) {
           </>
         ) : (
           <>
-            <path d={outline.neighbors} fill="#e9e6db" stroke="#cac5b5" strokeWidth="1" />
-            <path fill="#e9e6db" d="M419 479L524 471L540 471V520H442Z" />
-            <path
-              d={outline.california}
-              fill="#f5f2e6"
-              stroke="#8ba59d"
-              strokeWidth="1.65"
-              fillRule="evenodd"
-            />
-            <path
-              d={outline.counties}
-              clipPath="url(#ca)"
-              fill="none"
-              stroke="#c2cabc"
-              strokeWidth=".95"
-            />
-            <text className={s.state} x="235" y="144" transform="rotate(56 235 144)">
-              CALIFORNIA
-            </text>
+            <image href={relief.src} x="0" y="-142" width="540" height="788" />
+            <g transform="translate(18 0)">
+              <path d={outline.california} fill="none" stroke="#65867a" strokeWidth="1.35" />
+              <path
+                d={outline.counties}
+                clipPath="url(#ca)"
+                fill="none"
+                stroke="#c2cabc"
+                strokeWidth=".95"
+              />
+            </g>
+
             <text className={s.ocean} x="8" y="401" transform="rotate(46 8 401)">
               Pacific Ocean
             </text>
@@ -427,20 +421,16 @@ export default function CameraAtlas({ standalone = false }: { standalone?: boole
     choose(pool[(pool.indexOf(site) + n + pool.length) % pool.length]);
   }
   return (
-    <div className={a.page + " " + s.root}>
+    <div className={a.page + " " + s.root} id="top">
       <a className={a.skip} href="#map">
         Skip to map
       </a>
       <CoastHeader page="cameras" standalone={standalone} />
       <main className={a.container}>
         <section className={s.intro}>
-          <p className={s.micro}>
-            California Policy Atlas <b> / </b> Field observations
-          </p>
-          <h1>
-            California coastal <span>cameras.</span>
-          </h1>
-          <p>Select a coastal area to find cameras, operators and replay options.</p>
+          <p className={s.micro}>Field observations · {sites.length} locations</p>
+          <h1>California coastal cameras</h1>
+          <p>Find a camera, its operator and any available replays.</p>
         </section>
         <section id="map" tabIndex={-1} aria-label="Explore camera locations" className={s.work}>
           <div className={s.left}>
@@ -623,7 +613,12 @@ export default function CameraAtlas({ standalone = false }: { standalone?: boole
                 </a>
               </p>
               <p>
-                Map outlines use{" "}
+                The statewide background uses{" "}
+                <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">
+                  Mapzen Terrain Tiles
+                </a>{" "}
+                with elevations and seafloor data from USGS, NOAA ETOPO1 and other contributors. Map
+                outlines use{" "}
                 <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2023.html">
                   2023 Census cartographic boundaries
                 </a>

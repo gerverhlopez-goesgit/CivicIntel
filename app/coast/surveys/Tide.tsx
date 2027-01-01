@@ -1,79 +1,101 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import s from "./surveys.module.css";
 
-export default function Tide() {
-  const [level, setLevel] = useState(25);
-  // Along y = 304 - x/3, the moving water and fixed reference each meet the sand exactly once.
-  const x = 136 + level * 2.7;
-  const y = 304 - x / 3;
+export default function Tide({ answer }: { answer: number }) {
+  const [level, setLevel] = useState(32);
+  const id = useId();
+  // Both marks intersect the same profile y = 276 − 0.36x.
+  const x = 124 + level * 2.48;
+  const y = 276 - x * 0.36;
+  const sand = "M0 276L450 114l22-15 22-6 36 3 30-6V302H0Z";
   return (
     <div className={s.experiment}>
+      <div className={s.figureTitle}>
+        <span>Beach cross-section</span>
+        <span>Illustration</span>
+      </div>
       <svg
-        viewBox="0 0 560 318"
+        viewBox="0 0 560 302"
         role="img"
-        aria-label="Side view of a beach. The water moves across a fixed slope as the tide changes. The dashed line marks a constant survey elevation."
+        aria-label="Beach profile with ocean on the left and land on the right. The waterline moves along the slope. The square marks the fixed survey elevation."
       >
-        <rect width="560" height="318" fill="#e3f1f4" />
-        <circle cx="88" cy="71" r="33" fill="#efb846" />
+        <defs>
+          <pattern id={id + "grid"} width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" stroke="#dfe5e8" strokeWidth="1.2" />
+          </pattern>
+          <pattern id={id + "sand"} width="9" height="9" patternUnits="userSpaceOnUse">
+            <path d="M0 9L9 0" stroke="#bdab8b" strokeWidth=".85" />
+          </pattern>
+        </defs>
+        <rect width="560" height="302" fill="#fbfcfc" />
+        <rect width="560" height="302" fill={"url(#" + id + "grid)"} />
+        <path d={sand} fill="#f2e9d8" />
+        <path d={sand} fill={"url(#" + id + "sand)"} opacity=".42" />
+        <path d={`M0 ${y} H${x} L0 276Z`} fill="#bfdde4" />
+        <path d={`M0 ${y} H${x}`} stroke="#39768b" strokeWidth="2.25" />
+        <path d={`M18 ${y + 12}h36m9 0h9m-46 10h15`} stroke="#699eae" strokeWidth="1.5" />
         <path
-          fill="#fffdf5"
-          d="M0 90h23q5-11 18-8q9-17 29-2q11-3 17 5h27l12 5H0M183 48h25q11-17 27-5q13-4 20 3l23 2Z"
-        />
-        <path
+          d="M0 276L450 114l22-15 22-6 36 3 30-6"
           fill="none"
-          stroke="#273e48"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          d="M143 55q9-2 13 5q4-8 13-7m-45-16q6-1 9 4q3-7 10-6"
+          stroke="#77664b"
+          strokeWidth="2.25"
         />
         <path
-          fill="#b7d2d6"
-          d="M0 150v-18l17-6 30 4 42-17 16-1 32 9 25-5 47 17 57-12 48 14 53-5 70 22Z"
+          d="M0 123H560"
+          stroke="#1e3a8a"
+          strokeDasharray="7 5"
+          strokeWidth={answer === 1 ? 2.8 : 1.7}
         />
-        <path fill="#e3f1f4" d="M0 149h455L0 304Z" />
-        <path fill="#f3daab" d="M0 304L450 154l21-37 24-6 23 7 21-14h21v214H0Z" />
-        <path fill="#d7ad77" d="M0 316L450 166l39-32 17 5 46-17h8v196H0Z" />
-        <path fill="#c39a67" d="M114 318l332-111 18 4 96-35v142Z" />
-        <path
+        <path d="M425 123V57H399" stroke="#1e3a8a" strokeWidth="1.5" fill="none" />
+        <text x="390" y="63" textAnchor="end" fill="#1e3a8a" fontWeight="610" fontSize="20">
+          Fixed survey height
+        </text>
+        <circle
+          className={s.ring}
+          cx="425"
+          cy="123"
+          r="16"
           fill="none"
-          stroke="#f4d9a4"
-          strokeWidth="3"
-          d="M218 311l98-33 21 3 64-22 16 2 143-46M393 290l30-10 33 1 104-36"
+          stroke="#1e3a8a"
+          strokeWidth="2"
+          opacity={answer === 1 ? 1 : 0}
         />
-        <path fill="#446c50" d="M445 155l23-43 25-5 25 7 19-13 23 1v12l-16-2-28 12-21-7-23 3Z" />
-        <path fill="#59432e" d="M505 115l-4-38-22-18 23 12 8-18-3 26 14-10-11 17 2 29Z" />
-        <path
-          fill="#1b4332"
-          d="M455 62l11-14 20-3 4-10 16-3 13 5 8 10 17 3 10 12-7 5-26-1-18-6-24 8Z"
+        <rect
+          x="418"
+          y="116"
+          width="14"
+          height="14"
+          fill="#1e3a8a"
+          stroke="white"
+          strokeWidth="2"
         />
-        <path fill="#497657" d="M459 56l8-10 19-3 7-11 15-4 13 8 6 9 18 5 5 6-29-4-17-4-28 9Z" />
-        <path fill="#246582" d={`M0 ${y} H${x} L0 304Z`} />
-        <path stroke="#fff" strokeWidth="3" d={`M0 ${y} H${x}`} />
-        <path stroke="#9cd2e0" strokeWidth="2" d={`M15 ${y + 10}h48m12 3h9M37 ${y + 24}h21`} />
-        <path stroke="#172c46" strokeWidth="2.4" strokeDasharray="7 5" d="M0 159H435" />
-        <path stroke="#172c46" strokeWidth="2" fill="none" d="M435 159V87H400" />
-        <circle cx="435" cy="159" r="7" fill="#f5b749" stroke="#172c46" strokeWidth="2" />
-        <g fontSize="17" fontWeight="650" fill="#172c46">
-          <text x="395" y="92" textAnchor="end">
-            Fixed survey height
-          </text>
-          <text x="545" y="300" textAnchor="end">
-            Sand
+        <g transform={`translate(${x},${y})`}>
+          <path d="M0 0V30H15" stroke="#974128" strokeWidth="1.5" fill="none" />
+          <circle
+            className={s.ring}
+            r="16"
+            fill="none"
+            stroke="#c84b31"
+            strokeWidth="2"
+            opacity={answer === 0 ? 1 : 0}
+          />
+          <circle r="8.5" fill="#c84b31" stroke="white" strokeWidth="2.5" />
+          <text x="22" y="37" fontSize="20" fontWeight="640" fill="#903820">
+            Waterline
           </text>
         </g>
-        <g transform={`translate(${x},${y})`}>
-          <circle r="7" fill="#c84b31" stroke="white" strokeWidth="2" />
-          <path d="M0 7V22" stroke="#111827" strokeWidth="1.6" />
-          <rect x="-53" y="22" width="106" height="29" rx="4" fill="#fff" />
-          <text textAnchor="middle" y="42" fontSize="17" fontWeight="650" fill="#111827">
-            Waterline
+        <g className={s.svgLabel}>
+          <text x="22" y="102" fill="#386776">
+            Ocean
+          </text>
+          <text x="535" y="275" textAnchor="end" fill="#725d3d">
+            Sand
           </text>
         </g>
       </svg>
       <div className={s.slider}>
-        <label htmlFor="tide">Move the tide</label>
         <input
-          id="tide"
+          aria-label="Move the tide"
           type="range"
           min="0"
           max="100"

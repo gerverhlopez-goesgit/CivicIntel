@@ -355,7 +355,7 @@
 }
 .methods,
 .directory {
-  padding-top: 80px;
+  padding-top: 64px;
 }
 .heading,
 .filters {
@@ -423,7 +423,7 @@
   padding: 25px 0;
 }
 .methods {
-  padding-bottom: 80px;
+  padding-bottom: 50px;
 }
 .methods > p {
   font-size: 1rem;
@@ -655,5 +655,43 @@
   }
   .map .region {
     font-size: 0.685rem;
+  }
+}
+
+.root main .intro {
+  padding-block: clamp(36px, 3.75vw, 58px) clamp(32px, 4vw, 40px);
+}
+.root main h1 {
+  font-weight: 685;
+  letter-spacing: -0.048em;
+  line-height: 1.09;
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+  text-wrap: balance;
+  margin: 16px 0 12px;
+}
+.root main .intro .micro {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--pine);
+  background: #eaf2ec;
+  border: 1px solid #cfdfd4;
+  font: 500 0.7rem/1.45 var(--mono);
+  letter-spacing: 0.075em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 0;
+}
+.root main .intro .micro::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #28775e;
+  flex: none;
+}
+@media (max-width: 390px) {
+  .root main h1 {
+    font-size: 2.15rem;
   }
 }
