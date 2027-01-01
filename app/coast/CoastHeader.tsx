@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Mark } from "./Graphics";
 import a from "./atlas.module.css";
 import s from "./coastHeader.module.css";
@@ -18,44 +18,51 @@ const labSections = {
     ["Published projects", "/#research"],
   ],
   sugar: [
+    ["Policy research", "#research"],
     ["Network", "#network"],
     ["Policy timeline", "#history"],
     ["Economic costs", "#impact"],
-    ["Sources", "#methods"],
     ["Consumer behavior", "#behavior"],
+    ["Sources and methods", "#methods"],
+    ["Open interactive network", "/projects/sugar-power/network"],
   ],
   housing: [
+    ["Research question", "#question"],
     ["Funding", "#funding"],
     ["Institutions", "#institutions"],
     ["Methods", "#methods"],
     ["Sources", "#sources"],
+    ["Open interactive network", "/projects/homelessness/network"],
   ],
   air: [
     ["County map", "#map"],
-    ["Methods", "#methods"],
+    ["About the data", "#methods"],
   ],
   economics: [
     ["Calculator", "#calculator"],
-    ["Methods", "#methods"],
+    ["Air quality map", "/pollution#map"],
   ],
   sugarNet: [
     ["Network controls", "#graph"],
     ["Reading the data", "#guide"],
+    ["Read the study", "/projects/sugar-power"],
   ],
   housingNet: [
     ["Network controls", "#graph"],
     ["Reading the data", "#guide"],
+    ["Read the study", "/projects/homelessness"],
   ],
 } as const;
 export type LabPage = keyof typeof labSections;
-
 const sections = {
   ...labSections,
   home: [
+    ["Ocean Beach", "#ocean-beach"],
     ["Project costs", "#costs"],
     ["Sea level scenarios", "#sea-level"],
     ["Who pays?", "#coastal-costs"],
-    ["Air quality", "#atlas"],
+    ["Featured research", "#research"],
+    ["Air quality", "#air-quality"],
   ],
   coast: [
     ["Ocean Beach", "#ocean-beach"],
@@ -71,6 +78,7 @@ const sections = {
   ],
   satellite: [
     ["Image comparison", "#compare"],
+    ["Four pixels, one label", "#learn"],
     ["Local costs", "#costs"],
     ["Sources", "#sources"],
   ],
@@ -87,151 +95,315 @@ const sections = {
   ],
 } as const;
 
-type Props = {
-  page: keyof typeof sections;
-  standalone: boolean;
-  cameraSite?: string;
-};
+type Page = keyof typeof sections;
+type Props = { page: Page; standalone: boolean; cameraSite?: string };
+type Destination = { page: Page; name: string; path: string; short?: string; hint?: string };
+const coast: Destination[] = [
+  {
+    page: "coast",
+    name: "Ocean Beach study",
+    short: "Overview",
+    path: "/coast",
+    hint: "Protection costs and sea level",
+  },
+  {
+    page: "shoreline",
+    name: "Shoreline explorer",
+    short: "Shoreline",
+    path: "/coast/shoreline",
+    hint: "Change at seven California beaches",
+  },
+  {
+    page: "surveys",
+    name: "Historical surveys",
+    short: "Surveys",
+    path: "/coast/surveys",
+    hint: "Ocean Beach survey records",
+  },
+  {
+    page: "satellite",
+    name: "Satellite imagery",
+    short: "Satellite",
+    path: "/coast/satellite",
+    hint: "Compare Sentinel-2 images",
+  },
+  {
+    page: "cameras",
+    name: "Coastal cameras",
+    short: "Cameras",
+    path: "/coast/cameras",
+    hint: "Find a view along the coast",
+  },
+];
+const pollution: Destination[] = [
+  {
+    page: "air",
+    name: "California air quality",
+    path: "/pollution",
+    hint: "Compare counties on the map",
+  },
+  {
+    page: "economics",
+    name: "Pollution economics",
+    path: "/pollution/economics",
+    hint: "Estimate the value of cleaner air",
+  },
+];
+const research: Destination[] = [
+  { page: "home", name: "Compare living costs", path: "/#living" },
+  { page: "home", name: "Featured research & tools", path: "/#research" },
+  { page: "investigations", name: "Proposed investigations", path: "/investigations" },
+  { page: "about", name: "Research process", path: "/about#approach" },
+];
+const navigation = [
+  { name: "California Coast", items: coast },
+  { name: "Pollution", items: pollution },
+  { name: "Sugar Policy", path: "/projects/sugar-power", pages: ["sugar", "sugarNet"] },
+  { name: "Homelessness", path: "/projects/homelessness", pages: ["housing", "housingNet"] },
+  { name: "Research", items: research },
+  { name: "About", path: "/about", pages: ["about"] },
+] as const;
+
+function Icon({ kind }: { kind: "waves" | "menu" | "close" | "down" | "contents" | "next" }) {
+  const paths = {
+    waves: "M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0",
+    menu: "M3 5h18M3 12h18M3 19h18",
+    close: "M5 5l14 14M19 5 5 19",
+    contents: "M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5",
+    down: "M5 9l7 7 7-7",
+    next: "M5 12h14m-6-6 6 6-6 6",
+  };
+  return (
+    <svg
+      className={s[kind]}
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d={paths[kind]} />
+    </svg>
+  );
+}
 
 export default function CoastHeader({ page, standalone, cameraSite }: Props) {
-  const menu = useRef<HTMLDetailsElement>(null);
+  const uid = useId();
+  const root = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  const [mobile, setMobile] = useState(false);
+  const onCoast = coast.some((item) => item.page === page);
   const prefix = standalone ? "https://civicintel.world" : "";
-  const home = page === "home" ? "" : prefix + "/";
-  const inLab = Object.hasOwn(labSections, page);
-  const lab = [
-    ["air", "Air quality", "/pollution"],
-    ["economics", "Pollution economics", "/pollution/economics"],
-    ["sugar", "Sugar policy", "/projects/sugar-power"],
-    ["housing", "Homelessness", "/projects/homelessness"],
-    ["investigations", "Investigations", "/investigations"],
-    ["about", "About", "/about"],
-  ];
-  const links = inLab
-    ? [["coast", "Coast", "/coast"], ["research", "Research", "/#research"], ...lab.slice(-2)]
-    : [
-        ["surveys", "Surveys", prefix + "/coast/surveys"],
-        ["satellite", "Satellite", prefix + "/coast/satellite"],
-        [
-          "cameras",
-          "Coastal cameras",
-          prefix + "/coast/cameras" + (cameraSite ? "?site=" + encodeURIComponent(cameraSite) : ""),
-        ],
-        ["research", "Research", home + "#research"],
-      ];
+  const href = (path: string) =>
+    path.startsWith("#")
+      ? path
+      : page === "home" && path.startsWith("/#")
+        ? path.slice(1)
+        : prefix + path;
+  function url(item: Destination) {
+    if (item.page === page && !item.path.includes("#")) return "#top";
+    return (
+      href(item.path) +
+      (item.page === "cameras" && cameraSite ? "?site=" + encodeURIComponent(cameraSite) : "")
+    );
+  }
+  function close() {
+    setOpen(null);
+    setMobile(false);
+  }
+  function toggle(key: string) {
+    setOpen((prev) => (prev === key ? null : key));
+  }
   useEffect(() => {
-    const closeOutside = (event: Event) => {
-      const el = menu.current;
-      if (el?.open && event.target instanceof Node && !el.contains(event.target)) el.open = false;
+    const outside = (event: Event) => {
+      if (event.target instanceof Node && !root.current?.contains(event.target)) close();
     };
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("focusin", closeOutside);
+    const breakpoint = window.matchMedia("(max-width: 959px)");
+    breakpoint.addEventListener("change", close);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    window.addEventListener("pageshow", close);
     return () => {
-      document.removeEventListener("pointerdown", closeOutside);
-      document.removeEventListener("focusin", closeOutside);
+      breakpoint.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      window.removeEventListener("pageshow", close);
     };
   }, []);
-  function items() {
-    return links.map(([id, label, href]) => (
-      <a key={id} className={a.under} href={href} aria-current={page === id ? "page" : undefined}>
-        {label}
-      </a>
-    ));
-  }
+  const indexButton = (
+    <div className={s.index}>
+      <button
+        type="button"
+        className={s.indexButton}
+        title="On this page"
+        aria-label="On this page"
+        aria-controls={uid + "-index"}
+        aria-expanded={open === "index"}
+        onClick={() => {
+          setMobile(false);
+          toggle("index");
+        }}
+      >
+        <Icon kind="contents" />
+        <span>On this page</span>
+        <Icon kind="down" />
+      </button>
+      <div
+        role="navigation"
+        id={uid + "-index"}
+        hidden={open !== "index"}
+        className={s.panel}
+        aria-label="On this page"
+      >
+        <span className={s.caption}>On this page</span>
+        {sections[page].map(([text, path]) => (
+          <a key={path} href={href(path)}>
+            {text}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
   return (
-    <header className={a.header}>
-      <div className={a.container + " " + s.inner}>
+    <header
+      ref={root}
+      className={s.shell}
+      data-coastal={onCoast}
+      onFocus={({ target, currentTarget }) => {
+        if (mobile && !target.closest('[data-main], [aria-label="Main"]')) setMobile(false);
+        if (open) {
+          const button = currentTarget.querySelector(
+            'button[aria-expanded="true"]:not([data-main])',
+          );
+          if (!button?.parentElement?.contains(target)) setOpen(null);
+        }
+      }}
+      onClick={(event) => {
+        if (event.target instanceof Element && event.target.closest("a")) close();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || (!mobile && !open)) return;
+        event.preventDefault();
+        const target = open
+          ? root.current?.querySelector<HTMLButtonElement>(
+              'button[aria-expanded="true"]:not([data-main])',
+            )
+          : root.current?.querySelector<HTMLButtonElement>("button[data-main]");
+        if (open) setOpen(null);
+        else setMobile(false);
+        target?.focus();
+      }}
+    >
+      <div className={a.container + " " + s.primary}>
         <a
-          href={home || "#top"}
-          className={a.brand + " " + s.brand}
+          className={s.brand}
+          href={page === "home" ? "#top" : href("/")}
           aria-label="Civic Intelligence Lab home"
         >
           <Mark />
-          <span className={s.full}>Civic Intelligence Lab</span>
-          <span className={s.short}>CivicIntel</span>
+          <span className={s.longName}>Civic Intelligence Lab</span>
+          <span className={s.shortName}>CivicIntel</span>
         </a>
-        <nav className={s.links} aria-label="Main">
-          <a
-            className={s.mapLink}
-            aria-current={page === "shoreline" ? "page" : undefined}
-            href={page === "shoreline" ? "#explore" : prefix + "/coast/shoreline"}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M2 4 7 2 13 4 18 2V16L13 18 7 16 2 18Z M7 2V16 M13 4V18" />
-            </svg>
-            Shoreline map
-          </a>
-          <div className={s.wide}>{items()}</div>
-          <details
-            className={s.menu}
-            ref={menu}
-            onKeyDown={(e) => {
-              if (e.key === "Escape" && e.currentTarget.open) {
-                e.currentTarget.open = false;
-                e.currentTarget.querySelector("summary")?.focus();
-              }
-            }}
-          >
-            <summary>
-              <span className={s.more}>
-                More
-                <svg aria-hidden="true" width="13" height="12" viewBox="0 0 14 12">
-                  <path d="m2 4 5 5 5-5" stroke="currentColor" strokeWidth="1.6" fill="none" />
-                </svg>
-              </span>
-              <span className={s.hamburger}>
-                <span className={a.sr}>Menu</span>
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 22 22"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  aria-hidden="true"
+        <button
+          data-main
+          type="button"
+          className={s.trigger}
+          aria-controls={uid + "-main"}
+          aria-expanded={mobile}
+          onClick={() => {
+            setOpen(null);
+            setMobile(!mobile);
+          }}
+        >
+          <Icon kind={mobile ? "close" : "menu"} />
+          {mobile ? "Close" : "Menu"}
+        </button>
+        <div
+          role="navigation"
+          id={uid + "-main"}
+          aria-label="Main"
+          className={s.main}
+          data-visible={mobile}
+        >
+          {navigation.map((entry, i) => {
+            if ("path" in entry) {
+              const current = entry.pages.some((p) => p === page);
+              return (
+                <a
+                  key={entry.name}
+                  className={s.link}
+                  href={entry.pages[0] === page ? "#top" : href(entry.path)}
+                  data-active={current}
+                  aria-current={entry.pages[0] === page ? "page" : undefined}
                 >
-                  <path d="M2 5h18M2 11h18M2 17h18" />
-                </svg>
-              </span>
-            </summary>
-            <div
-              className={s.popover}
-              onClick={(e) => {
-                if (e.target instanceof Element && e.target.closest("a") && menu.current)
-                  menu.current.open = false;
-              }}
-            >
-              <div className={s.smallLinks}>{items()}</div>
-              <div className={s.label}>On this page</div>
-              {sections[page].map(([label, href]) => (
-                <a key={href} href={href}>
-                  {label}
+                  {entry.name}
                 </a>
-              ))}
-              <div className={s.label}>Explore the lab</div>
-              {(inLab ? lab.slice(0, 4) : [["coast", "Ocean Beach study", "/coast"], ...lab]).map(
-                ([id, label, path]) => (
-                  <a key={id} href={prefix + path} aria-current={id === page ? "page" : undefined}>
-                    {label}
-                  </a>
-                ),
-              )}
-              {page !== "home" && (
-                <a className={s.home} href={home + "#coastal-costs"}>
-                  Who pays?
-                </a>
-              )}
-            </div>
-          </details>
-        </nav>
+              );
+            }
+            const expanded = open === entry.name;
+            const active =
+              (entry.items === coast && page === "home") ||
+              entry.items.some((item) => item.page === page && !item.path.includes("#"));
+            return (
+              <div key={entry.name} className={s.group}>
+                <button
+                  type="button"
+                  className={s.link}
+                  aria-controls={uid + "-" + i}
+                  aria-expanded={expanded}
+                  data-active={active}
+                  onClick={() => toggle(entry.name)}
+                >
+                  {entry.name}
+                  <Icon kind="down" />
+                </button>
+                <div hidden={!expanded} className={s.panel} id={uid + "-" + i}>
+                  {entry.items.map((item) => (
+                    <a
+                      key={item.path}
+                      href={url(item)}
+                      aria-current={
+                        item.page === page && !item.path.includes("#") ? "page" : undefined
+                      }
+                    >
+                      <span>
+                        {item.name}
+                        {item.hint && <small>{item.hint}</small>}
+                      </span>
+                      <Icon kind="next" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {!onCoast && indexButton}
       </div>
+      {onCoast && (
+        <nav aria-label="California Coast" className={s.sub}>
+          <div className={a.container + " " + s.row}>
+            <span className={s.label}>
+              <Icon kind="waves" />
+              California Coast
+            </span>
+            <div className={s.tabs}>
+              {coast.map((item) => (
+                <span key={item.path}>
+                  <a href={url(item)} aria-current={item.page === page ? "page" : undefined}>
+                    {item.short}
+                  </a>
+                </span>
+              ))}
+            </div>
+            {indexButton}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

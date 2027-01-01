@@ -1,3 +1,4 @@
+import CoastHeader from "../coast/CoastHeader";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -169,56 +170,15 @@ function SystemsIllustration() {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#F7F5F0] text-[#142832]">
+    <div id="top">
       <a
         href="#main-content"
         className="sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-[#142832] focus:not-sr-only"
       >
         Skip to content
       </a>
-
-      {/* Shared visual language with the CivicIntel homepage. */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#10232D]/95 text-white shadow-sm backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8">
-          <a href="/" className="flex items-center gap-3" aria-label="Civic Intelligence Lab home">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#CBA66E]/60 text-sm font-bold tracking-tight text-[#DDB778]">
-              CI
-            </span>
-            <span className="text-sm font-semibold tracking-wide sm:text-base">
-              Civic Intelligence Lab
-            </span>
-          </a>
-          <nav aria-label="About page navigation" className="hidden items-center gap-7 lg:flex">
-            <a className="text-sm text-[#CFDDDF] transition hover:text-[#E7BD80]" href="/#projects">Projects</a>
-            <a className="text-sm text-[#CFDDDF] transition hover:text-[#E7BD80]" href="#mission">Mission</a>
-            <a className="text-sm text-[#CFDDDF] transition hover:text-[#E7BD80]" href="#team">Team</a>
-            <a className="text-sm text-[#CFDDDF] transition hover:text-[#E7BD80]" href="#approach">Approach</a>
-            <a className="text-sm font-semibold text-[#E7BD80]" href="#principles" aria-label="Research principles section">Principles</a>
-          </nav>
-          <details className="group relative lg:hidden">
-            <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg border border-white/25 px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7BD80] [&::-webkit-details-marker]:hidden">
-              Menu
-              <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-              </svg>
-            </summary>
-            <nav aria-label="Mobile About navigation" className="absolute right-0 top-12 w-60 rounded-xl border border-[#3B5661] bg-[#152D38] p-2 shadow-2xl">
-              {[
-                { name: "Home", href: "/" },
-                { name: "Projects", href: "/#projects" },
-                { name: "Mission", href: "#mission" },
-                { name: "Team", href: "#team" },
-                { name: "Approach", href: "#approach" },
-                { name: "Principles", href: "#principles" },
-              ].map((item) => (
-                <a key={item.href} href={item.href} className="block rounded-lg px-4 py-3 text-sm text-[#E4EBEA] hover:bg-white/10 hover:text-[#E7BD80]">
-                  {item.name}
-                </a>
-              ))}
-            </nav>
-          </details>
-        </div>
-      </header>
+      <CoastHeader page="about" standalone={false} />
+      <main className="min-h-screen bg-[#F7F5F0] text-[#142832]">
 
       {/* Hero */}
       <section id="main-content" className="relative isolate overflow-hidden bg-[#10232D] text-white">
@@ -473,6 +433,7 @@ export default function AboutPage() {
           </nav>
         </div>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

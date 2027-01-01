@@ -1,5 +1,6 @@
 "use client";
 
+import CoastHeader from "../../../coast/CoastHeader";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import {
   forceCollide,
@@ -425,23 +426,14 @@ export default function NetworkExplorer({ dataset }: { dataset: NetworkDataset }
   };
 
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.brandBlock}>
-          <a className={styles.brand} href="/projects/homelessness" aria-label="Return to The Homelessness System">↖ Civic Intelligence Lab</a>
-          <span className={styles.brandDivider} />
-          <span className={styles.project}>THE HOMELESSNESS SYSTEM / NETWORK</span>
-        </div>
-        <div className={styles.headerRight}>
-          <span className={styles.liveDot} aria-hidden="true" />
-          <span>Research dataset v{dataset.version} · {dataset.compiled_date}</span>
-          <a className={styles.headerBack} href="/projects/homelessness">Read investigation ↗</a>
-        </div>
-      </header>
+    <div id="top">
+      <a href="#main-content" className="sr-only focus:not-sr-only">Skip to content</a>
+      <CoastHeader page="housingNet" standalone={false} />
+      <main id="main-content" className={styles.page}>
 
       <div className={styles.intro}>
         <div>
-          <div className={styles.kicker}>CIVICINTEL / AN INTERACTIVE INVESTIGATION</div>
+          <div className={styles.kicker}><a href="/projects/homelessness">Read investigation</a> · Dataset v{dataset.version} · {dataset.compiled_date}</div>
           <h1>The <em>Homelessness Network</em></h1>
           <p>Explore Alameda County’s documented funding allocations, public agencies, governance, providers and oversight. Political finance and service outcomes are not yet mapped.</p>
         </div>
@@ -452,7 +444,7 @@ export default function NetworkExplorer({ dataset }: { dataset: NetworkDataset }
         </div>
       </div>
 
-      <div ref={shellRef} className={styles.explorer}>
+      <div id="graph" ref={shellRef} className={styles.explorer}>
         <aside className={styles.controlRail} aria-label="Network exploration settings">
           <div className={styles.sidebarHeading}><span className={styles.smallTitle}>EXPLORE</span><span className={styles.version}>01 / VIEWS</span></div>
           <div className={styles.viewList}>
@@ -645,10 +637,11 @@ export default function NetworkExplorer({ dataset }: { dataset: NetworkDataset }
         </aside>
       </div>
 
-      <footer className={styles.footer}>
+      <footer id="guide" className={styles.footer}>
         <p><strong>About this network.</strong> This is an Alameda County pilot dataset (2020–2026), not an accounting of total homelessness spending. Amounts may represent allocations rather than payments. A provider listing is not necessarily a contract, and visual proximity is determined by layout physics, not political influence. No individual client information is included.</p>
         <div><span>Compiled {dataset.compiled_date} · Dataset v{dataset.version}</span><a href="/projects/homelessness#methods">Research methods ↗</a><button onClick={reset}>Reset exploration ↺</button></div>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

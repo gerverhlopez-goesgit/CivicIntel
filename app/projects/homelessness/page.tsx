@@ -1,3 +1,4 @@
+import CoastHeader from "../../coast/CoastHeader";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -117,21 +118,10 @@ function SectionKicker({ children }: { children: ReactNode }) {
 
 export default function HomelessnessResearchPage() {
   return (
-    <main className="min-h-screen bg-[#F7F5F0] text-[#142B35]">
-      <header className="border-b border-[#314752] bg-[#102530] text-[#E6ECEA]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-          <Link href="/" className="text-sm font-semibold tracking-tight transition hover:text-[#E2B77F]">
-            ← Civic Intelligence Lab
-          </Link>
-          <nav aria-label="Project navigation" className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-[#CAD7D8] sm:text-sm">
-            <a href="#question" className="transition hover:text-white">The inquiry</a>
-            <a href="#funding" className="transition hover:text-white">Funding</a>
-            <a href="#institutions" className="transition hover:text-white">Institutions</a>
-            <a href="#methods" className="transition hover:text-white">Methodology</a>
-            <a href="#sources" className="transition hover:text-white">Sources</a>
-          </nav>
-        </div>
-      </header>
+    <div id="top">
+      <a href="#main-content" className="sr-only focus:not-sr-only">Skip to content</a>
+      <CoastHeader page="housing" standalone={false} />
+      <main id="main-content" className="min-h-screen bg-[#F7F5F0] text-[#142B35]">
 
       <section className="relative overflow-hidden bg-[#102530] px-6 pb-20 pt-20 text-white sm:pb-28 sm:pt-24">
         <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-48 h-[450px] w-[450px] rounded-full border border-[#31515A] opacity-40 sm:h-[640px] sm:w-[640px]" />
@@ -370,6 +360,7 @@ export default function HomelessnessResearchPage() {
           <Link href="/" className="font-medium hover:text-white hover:underline">Return to CivicIntel →</Link>
         </div>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

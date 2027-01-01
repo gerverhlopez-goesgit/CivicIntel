@@ -1,3 +1,4 @@
+import CoastHeader from "../../coast/CoastHeader";
 import type { Metadata } from "next";
 import PollutionEconomicsLab from "../../components/PollutionEconomicsLab";
 
@@ -9,20 +10,10 @@ export const metadata: Metadata = {
 
 export default function PollutionEconomicsPage() {
   return (
-    <main className="min-h-screen bg-[#F7F5F0] text-[#142832]">
-      <header className="border-b border-[#3A5360] bg-[#10232D] text-white">
-        <nav aria-label="Page navigation" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
-          <a href="/" className="flex items-center gap-3 text-sm font-semibold tracking-wide sm:text-base">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DDB77D]/70 text-sm font-bold text-[#DDB77D]">CI</span>
-            Civic Intelligence Lab
-          </a>
-          <div className="flex flex-wrap items-center gap-5 text-sm text-[#CFDBDC]">
-            <a href="/" className="hover:text-[#E0B77B]">Home</a>
-            <a href="/pollution" className="hover:text-[#E0B77B]">Pollution map</a>
-            <a href="/investigations" className="hover:text-[#E0B77B]">Investigations</a>
-          </div>
-        </nav>
-      </header>
+    <div id="top">
+      <a href="#main-content" className="sr-only focus:not-sr-only">Skip to content</a>
+      <CoastHeader page="economics" standalone={false} />
+      <main id="main-content" className="min-h-screen bg-[#F7F5F0] text-[#142832]">
 
       <section className="bg-[#10232D] px-5 pb-16 pt-14 text-white sm:px-8 sm:pt-20">
         <div className="mx-auto max-w-7xl">
@@ -40,7 +31,7 @@ export default function PollutionEconomicsPage() {
           </div>
         </div>
       </section>
-      <section className="relative z-10 -mt-8 px-3 pb-16 sm:px-8">
+      <section id="calculator" className="relative z-10 -mt-8 px-3 pb-16 sm:px-8">
         <div className="mx-auto max-w-7xl"><PollutionEconomicsLab /></div>
       </section>
       <footer className="bg-[#10232D] px-5 py-8 text-xs text-[#9AB4B9] sm:px-8">
@@ -49,6 +40,7 @@ export default function PollutionEconomicsPage() {
           <a className="hover:text-[#E0B77B]" href="/pollution">← Return to the Pollution Explorer</a>
         </div>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import CoastHeader from "../../../coast/CoastHeader";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import {
   forceCollide,
@@ -428,23 +429,14 @@ export default function NetworkExplorer({ dataset }: { dataset: NetworkDataset }
   };
 
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.brandBlock}>
-          <a className={styles.brand} href="/projects/sugar-power" aria-label="Return to The Politics of Sugar">↖ Civic Intelligence Lab</a>
-          <span className={styles.brandDivider} />
-          <span className={styles.project}>THE POLITICS OF SUGAR / NETWORK</span>
-        </div>
-        <div className={styles.headerRight}>
-          <span className={styles.liveDot} aria-hidden="true" />
-          <span>Research dataset v{dataset.version} · {dataset.compiled_date}</span>
-          <a className={styles.headerBack} href="/projects/sugar-power">Read investigation ↗</a>
-        </div>
-      </header>
+    <div id="top">
+      <a href="#main-content" className="sr-only focus:not-sr-only">Skip to content</a>
+      <CoastHeader page="sugarNet" standalone={false} />
+      <main id="main-content" className={styles.page}>
 
       <div className={styles.intro}>
         <div>
-          <div className={styles.kicker}>CIVICINTEL / AN INTERACTIVE INVESTIGATION</div>
+          <div className={styles.kicker}><a href="/projects/sugar-power">Read investigation</a> · Dataset v{dataset.version} · {dataset.compiled_date}</div>
           <h1>The Sugar <em>Power Network</em></h1>
           <p>Explore the documented relationships among U.S. sugar policy, government institutions, industry organizations, and affected groups.</p>
         </div>
@@ -455,7 +447,7 @@ export default function NetworkExplorer({ dataset }: { dataset: NetworkDataset }
         </div>
       </div>
 
-      <div ref={shellRef} className={styles.explorer}>
+      <div id="graph" ref={shellRef} className={styles.explorer}>
         <aside className={styles.controlRail} aria-label="Network exploration settings">
           <div className={styles.sidebarHeading}><span className={styles.smallTitle}>EXPLORE</span><span className={styles.version}>01 / VIEWS</span></div>
           <div className={styles.viewList}>
@@ -625,10 +617,11 @@ export default function NetworkExplorer({ dataset }: { dataset: NetworkDataset }
         </aside>
       </div>
 
-      <footer className={styles.footer}>
+      <footer id="guide" className={styles.footer}>
         <p><strong>About this network.</strong> This is a curated research seed dataset, not a comprehensive map of political influence. Centrality and visual proximity depend on which records are included and on display filters. The graph uses an animated layout; proximity does not indicate an undocumented relationship.</p>
         <div><span>Compiled {dataset.compiled_date} · Dataset v{dataset.version}</span><a href="/projects/sugar-power#methods">Research methods ↗</a><button onClick={reset}>Reset exploration ↺</button></div>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

@@ -1,3 +1,4 @@
+import CoastHeader from "../../coast/CoastHeader";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -92,21 +93,10 @@ const sources = [
 
 export default function SugarPowerPage() {
   return (
-    <main className="min-h-screen bg-[#F7F4ED] text-[#162630]">
-      <header className="border-b border-[#D9D4C9] bg-[#F7F4ED]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-          <Link href="/" className="text-sm font-semibold tracking-tight hover:underline">
-            ← Civic Intelligence Lab
-          </Link>
-          <nav aria-label="Project navigation" className="flex flex-wrap gap-5 text-xs font-medium text-[#53636A] sm:text-sm">
-            <a href="#research" className="hover:text-[#162630]">Research</a>
-            <a href="/projects/sugar-power/network" className="hover:text-[#162630]">Explore the Interactive Network</a>
-            <a href="#history" className="hover:text-[#162630]">History</a>
-            <a href="#methods" className="hover:text-[#162630]">Methods</a>
-            <a href="#behavior" className="hover:text-[#162630]">Consumer Behavior</a>
-          </nav>
-        </div>
-      </header>
+    <div id="top">
+      <a href="#main-content" className="sr-only focus:not-sr-only">Skip to content</a>
+      <CoastHeader page="sugar" standalone={false} />
+      <main id="main-content" className="min-h-screen bg-[#F7F4ED] text-[#162630]">
 
       <section className="bg-[#162630] px-6 py-20 text-white sm:py-28">
         <div className="mx-auto max-w-6xl">
@@ -350,6 +340,7 @@ export default function SugarPowerPage() {
           <Link href="/" className="hover:text-white hover:underline">Return to CivicIntel</Link>
         </div>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

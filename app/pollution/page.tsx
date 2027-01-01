@@ -1,3 +1,4 @@
+import CoastHeader from "../coast/CoastHeader";
 import type { Metadata } from "next";
 import CaliforniaPollutionMap from "../components/CaliforniaPollutionMap";
 
@@ -9,20 +10,10 @@ export const metadata: Metadata = {
 
 export default function PollutionPage() {
   return (
-    <main className="min-h-screen bg-[#F7F5F0] text-[#142832]">
-      <header className="border-b border-[#3A5360] bg-[#10232D] text-white">
-        <nav aria-label="Page navigation" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
-          <a href="/" className="flex items-center gap-3 text-sm font-semibold tracking-wide sm:text-base">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DDB77D]/70 text-sm font-bold text-[#DDB77D]">CI</span>
-            Civic Intelligence Lab
-          </a>
-          <div className="flex items-center gap-5 text-sm text-[#CFDBDC]">
-            <a href="/" className="hover:text-[#E0B77B]">Home</a>
-            <a href="/investigations" className="hover:text-[#E0B77B]">Investigations</a>
-            <a href="/about" className="hover:text-[#E0B77B]">About</a>
-          </div>
-        </nav>
-      </header>
+    <div id="top">
+      <a href="#main-content" className="sr-only focus:not-sr-only">Skip to content</a>
+      <CoastHeader page="air" standalone={false} />
+      <main id="main-content" className="min-h-screen bg-[#F7F5F0] text-[#142832]">
 
       <section className="bg-[#10232D] px-5 pb-14 pt-14 text-white sm:px-8 sm:pb-16 sm:pt-16">
         <div className="mx-auto max-w-7xl">
@@ -47,11 +38,11 @@ export default function PollutionPage() {
         </div>
       </section>
 
-      <section className="relative z-10 -mt-8 px-3 pb-16 sm:px-8">
+      <section id="map" className="relative z-10 -mt-8 px-3 pb-16 sm:px-8">
         <div className="mx-auto max-w-7xl"><CaliforniaPollutionMap /></div>
       </section>
 
-      <section className="border-t border-[#D7DFD9] px-5 py-16 sm:px-8">
+      <section id="methods" className="border-t border-[#D7DFD9] px-5 py-16 sm:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#936D3C]">Why the distinction matters</p>
@@ -66,6 +57,7 @@ export default function PollutionPage() {
         </div>
       </section>
       <footer className="bg-[#10232D] px-5 py-8 text-xs text-[#9AB4B9] sm:px-8"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3"><span>© 2026 Civic Intelligence Lab</span><a className="hover:text-[#E0B77B]" href="/">Back to CivicIntel →</a></div></footer>
-    </main>
+      </main>
+    </div>
   );
 }
