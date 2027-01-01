@@ -1,387 +1,211 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import CoastStudy, { CoastFigure } from "./CoastStudy";
+import Link from "next/link";
+import CoastStudy from "./CoastStudy";
 import CoastHeader from "./CoastHeader";
-import CountyMap from "./CountyMap";
-import CostComparison from "./CostComparison";
-import { Arrow, City, Contours } from "./Graphics";
-import { csv } from "./exportData";
-import snapshot from "./county-snapshot.json";
-import s from "./atlas.module.css";
+import { SeaLevel, Spending } from "./CoastCharts";
+import { Arrow, Chevron } from "./Graphics";
+import { reports, sources } from "./coastData";
+import a from "./atlas.module.css";
+import h from "./home.module.css";
+import s from "./ocean.module.css";
 
-const studies = [
+const destinations = [
   {
-    slug: "cost-of-going-green",
-    title: "The Cost of Going Green",
-    topic: "San Francisco buildings",
+    title: "Shoreline map",
+    href: "/coast/shoreline?site=ocean",
+    text: "Compare seven California beaches.",
+    icon: "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16",
   },
   {
-    slug: "hidden-footprint-of-sugar",
-    title: "The Hidden Footprint of Sugar",
-    topic: "Agricultural production",
+    title: "Satellite view",
+    href: "/coast/satellite?site=ocean",
+    text: "Compare two images of Ocean Beach.",
+    icon: "M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5",
   },
   {
-    slug: "price-of-clean-water",
-    title: "The Price of Clean Water",
-    topic: "Water infrastructure",
-  },
-  {
-    slug: "real-cost-of-energy-transition",
-    title: "The Cost of the Energy Transition",
-    topic: "Energy policy",
-  },
-  { slug: "who-bears-the-burden", title: "Who Bears the Burden?", topic: "Environmental equity" },
-];
-
-const networks = [
-  {
-    slug: "sugar-power",
-    title: "The Politics of Sugar",
-    tag: "Political economy",
-    summary: "Who benefits from U.S. sugar policy, and who pays more?",
-    facts: ["U.S. policy", "Federal records"],
-  },
-  {
-    slug: "homelessness",
-    title: "The Homelessness System",
-    tag: "Institutions",
-    summary:
-      "See which agencies fund homelessness services in Alameda County and who provides them.",
-    facts: ["Alameda County", "Public records"],
+    title: "Pollution atlas",
+    href: "/pollution",
+    text: (
+      <>
+        <span className={s.unit}>
+          PM2.5 µg/m<sup>³</sup>
+        </span>{" "}
+        <span className={s.unit}>· 2022–2024</span>
+      </>
+    ),
+    icon: "M2 8h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h7a3 3 0 1 1-3 3",
   },
 ];
 
-const filters = ["All", "Economy", "Environment", "Institutions"] as const;
-export default function CivicAtlas({ standalone = false }: { standalone?: boolean }) {
-  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
-  const dialog = useRef<HTMLDialogElement>(null);
-  const root = useRef<HTMLDivElement>(null);
-  const download = useRef<HTMLAnchorElement>(null);
-  useEffect(() => {
-    const anchor = download.current;
-    if (!standalone || !anchor) return;
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    anchor.href = url;
-    return () => URL.revokeObjectURL(url);
-  }, [standalone]);
-  const showAll = filter === "All";
-  const showEconomy = showAll || filter === "Economy";
-  const showEnvironment = showAll || filter === "Environment";
-  const showInstitutions = showAll || filter === "Institutions";
-  function url(path: string) {
-    return standalone ? "https://civicintel.world" + path : path;
-  }
-
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    function handleHash() {
-      if (["#projects", "#networks", "#research"].includes(window.location.hash)) setFilter("All");
-    }
-    window.addEventListener("hashchange", handleHash);
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let observer: IntersectionObserver | undefined;
-    const targets = Array.from(el.querySelectorAll<HTMLElement>("[data-reveal]"));
-    if (!motion.matches && "IntersectionObserver" in window) {
-      observer = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              (entry.target as HTMLElement).dataset.reveal = "in";
-              observer?.unobserve(entry.target);
-            }
-          }),
-        { rootMargin: "0px 0px 24px 0px" },
-      );
-      targets.forEach((target) => {
-        if (target.getBoundingClientRect().top > window.innerHeight) {
-          target.dataset.reveal = "out";
-          observer?.observe(target);
-        }
-      });
-    }
-    return () => {
-      window.removeEventListener("hashchange", handleHash);
-      observer?.disconnect();
-      targets.forEach((t) => {
-        t.dataset.reveal = "in";
-      });
-    };
-  }, []);
-
+function Methods() {
   return (
-    <div className={s.page} ref={root} id="top">
-      <a className={s.skip} href="#main">
-        Skip to content
-      </a>
-      <CoastHeader page="coast" standalone={standalone} />
+    <section className={s.methods} id="sources" aria-label="Sources and methods">
+      <details>
+        <summary>
+          How did USGS measure the shoreline? <Chevron />
+        </summary>
+        <p>
+          Survey crews traced the line where the beach meets a fixed elevation called mean high
+          water. They compared surveys from <time>1997–98</time> and <time>2004–06</time>. The rates
+          describe those years. They don’t tell us how fast the bluff is eroding today.
+        </p>
+        <p>
+          The map marks the approximate locations of reach 1 in the north and reaches 5 and 6 in the
+          south. In parts of reach 6, water met the protective structures and crews couldn’t measure
+          the line. Arrows show direction only. The curves offshore are decorative.
+        </p>
+        <div>
+          <a href={sources.erosion}>
+            USGS report, chapter 2 <Arrow up />
+          </a>
+          <a href={sources.surveys}>
+            USGS surveys, <time>2004–2021</time> <Arrow up />
+          </a>
+          <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2023.html">
+            Census TIGER/Line map data <Arrow up />
+          </a>
+        </div>
+      </details>
+      <details>
+        <summary>
+          What does the project budget cover? <Chevron />
+        </summary>
+        <p>
+          The San Francisco Public Utilities Commission tracks the entire Ocean Beach Climate Change
+          Adaptation Project under number <b>10015554</b>. The work includes a buried seawall, sand
+          replenishment and a public trail.
+        </p>
+        <p>
+          The forecast includes all spending through the selected quarter. Adding the two would
+          count the same dollars twice. The reports don’t isolate the cost of rising seas.
+        </p>
+        <div>
+          <a href={sources.project}>
+            Project plan <Arrow up />
+          </a>
+          {reports.map((r) => (
+            <a href={r.url} key={r.date}>
+              <time dateTime={r.date}>{r.label}</time> <Arrow up />
+            </a>
+          ))}
+        </div>
+      </details>
+      <details>
+        <summary>
+          How does sea level affect erosion? <Chevron />
+        </summary>
+        <p>
+          Higher water lets waves reach farther up the beach. How much sand moves depends on storms,
+          the slope of the beach and the sand that returns between storms.
+        </p>
+        <p>
+          The California Ocean Protection Council gives five scenarios for San Francisco. Each curve
+          connects the median projections for each decade relative to <time>2000</time>. They
+          measure vertical rise. A foot of sea level rise doesn’t mean the shoreline will move
+          inland by a foot.
+        </p>
+        <div>
+          <a href={sources.levels}>
+            State guidance, appendix 2, table 6 <Arrow up />
+          </a>
+        </div>
+      </details>
+    </section>
+  );
+}
 
-      <main id="main">
-        <section id="main-content" className={s.hero} aria-labelledby="hero-title">
-          <div className={s.container + " " + s.split}>
-            <div className={s.intro}>
-              <span className={s.status}>
-                <i aria-hidden="true" />
-                San Francisco · Ocean Beach
-              </span>
-              <h1 id="hero-title">What does coastal protection cost?</h1>
-              <p>
-                Compare San Francisco’s budget with what the city has spent. Test five local sea
-                level scenarios through 2100.
-              </p>
-              <div className={s.coastActions}>
-                <a className={s.primary} href="#costs">
-                  Compare project costs <Arrow />
-                </a>
-                <div>
-                  <a className={s.under} href={url("/coast/shoreline?site=ocean")}>
-                    Ocean Beach map <Arrow />
-                  </a>
-                  <a className={s.under} href="#sea-level">
-                    Sea level scenarios <Arrow />
-                  </a>
-                </div>
-              </div>
+export default function CivicAtlas() {
+  return (
+    <div className={a.page + " " + h.home + " " + s.study} id="top">
+      <a className={a.skip} href="#main">
+        Skip to study
+      </a>
+      <CoastHeader page="coast" standalone={false} />
+      <main id="main" className={a.container + " " + h.wrap}>
+        <div id="main-content">
+          <CoastStudy />
+        </div>
+        <section id="protection" aria-labelledby="protection-title" className={s.protection}>
+          <div className={s.heading}>
+            <div>
+              <div className={s.period}>South Ocean Beach · Adaptation</div>
+              <h2 id="protection-title">Protecting the south end</h2>
             </div>
-            <CoastFigure />
+            <a className={h.link} href="/coast/coast.csv" download="CivicIntel_Ocean_Beach.csv">
+              Download data
+              <svg
+                aria-hidden="true"
+                height="17"
+                width="17"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
+              </svg>
+            </a>
+          </div>
+          <p className={s.context}>
+            San Francisco plans to protect the Lake Merced Tunnel, which carries wastewater beneath
+            the bluff, while keeping the beach accessible.
+          </p>
+          <div className={h.grid}>
+            <Spending />
+            <SeaLevel />
           </div>
         </section>
-        <div className={s.container}>
-          <CoastStudy standalone={standalone} />
-          <section
-            id="research"
-            data-reveal=""
-            className={s.section}
-            aria-labelledby="research-title"
-          >
-            <span id="projects" className={s.alias} />
-            <div className={s.sectionHead}>
-              <h2 id="research-title">Explore the research</h2>
-              <div role="group" aria-label="Filter research" className={s.filters}>
-                {filters.map((name) => (
-                  <button
-                    type="button"
-                    key={name}
-                    aria-pressed={filter === name}
-                    onClick={() => setFilter(name)}
-                  >
-                    {name}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <span id="networks" className={s.alias} aria-hidden="true" />
-            <div className={s.bento} data-filter={filter}>
-              {showEconomy && (
-                <button
-                  type="button"
-                  onClick={() => dialog.current?.showModal()}
-                  aria-haspopup="dialog"
-                  className={s.module + " " + s.urban}
-                  aria-label="Compare living costs"
+        <Methods />
+        <section id="explore" aria-labelledby="explore-title" className={s.explore}>
+          <h2 id="explore-title">Continue exploring</h2>
+          <div className={s.strip}>
+            {destinations.map(({ href, title, text, icon }) => (
+              <a key={href} href={href}>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  stroke="currentColor"
+                  fill="none"
+                  strokeWidth="1.7"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
                 >
-                  <City />
-                  <span className={s.blueTag}>Urban economics</span>
-                  <span className={s.moduleTitle}>Compare living costs</span>
-                  <span className={s.moduleText}>
-                    Where would you have more left after housing and transportation?
-                  </span>
-                  <span className={s.launch}>
-                    <span className={s.under}>Open calculator</span> <Arrow />
-                  </span>
-                </button>
-              )}
-              {showEnvironment && (
-                <a
-                  href={url("/pollution/economics")}
-                  className={s.module + " " + s.eco}
-                  aria-label="Explore pollution economics"
-                >
-                  <Contours />
-                  <span className={s.greenTag}>Environmental economics</span>
-                  <span className={s.moduleTitle}>Pollution economics</span>
-                  <span className={s.moduleText}>
-                    Estimate the health benefits if PM2.5 fell in your county.
-                  </span>
-                  <span className={s.launch}>
-                    <span className={s.under}>Open calculator</span> <Arrow />
-                  </span>
-                </a>
-              )}
-              {networks.map(
-                (n, i) =>
-                  (i === 0 ? showEconomy : showInstitutions) && (
-                    <article
-                      key={n.slug}
-                      data-reveal=""
-                      className={s.network + " " + (i === 0 ? s.sugar : s.housing)}
-                      id={i === 0 ? "sugar-study" : "housing"}
-                    >
-                      <div className={s.networkText}>
-                        <span className={s.eyebrow}>{n.tag}</span>
-                        <h3>
-                          <a className={s.stretched} href={url("/projects/" + n.slug)}>
-                            <span className={s.under}>{n.title}</span>
-                          </a>
-                        </h3>
-                        <p>{n.summary}</p>
-                        <div className={s.counts}>{n.facts.join(" · ")}</div>
-                        <div className={s.networkLinks}>
-                          <a
-                            className={s.inlineLink}
-                            href={url("/projects/" + n.slug + "/network")}
-                          >
-                            <span className={s.under}>Open network</span> <Arrow up />
-                          </a>
-                          <a className={s.under} href={url("/projects/" + n.slug)}>
-                            Read research
-                          </a>
-                        </div>
-                      </div>
-                    </article>
-                  ),
-              )}
-            </div>
-            <span className={s.sr} role="status">
-              {showAll ? 4 : showEconomy ? 2 : 1} matching research{" "}
-              {showEconomy ? "projects" : "project"}
-            </span>
-          </section>
-
-          <section
-            id="investigations"
-            className={s.section}
-            data-reveal=""
-            aria-labelledby="investigations-title"
-          >
-            <span id="emerging-investigations" className={s.alias} />
-            <div className={s.sectionHead}>
-              <h2 id="investigations-title">Proposed investigations</h2>
-              <a className={s.inlineLink} href={url("/investigations")}>
-                <span className={s.under}>All investigations</span> <Arrow up />
+                  <path d={icon} />
+                </svg>
+                <span>
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </span>
+                <Arrow />
               </a>
-            </div>
-            <div className={s.list}>
-              {studies.map((study) => (
-                <a key={study.slug} className={s.study} href={url("/investigations#" + study.slug)}>
-                  <span className={s.eyebrow}>{study.topic}</span>
-                  <span className={s.under}>{study.title}</span>
-                  <Arrow up />
-                </a>
-              ))}
-            </div>
-          </section>
-
-          <section
-            id="air-quality"
-            className={s.section + " " + s.airBlock}
-            data-reveal=""
-            aria-labelledby="air-title"
-          >
-            <div className={s.sectionHead}>
-              <h2 id="air-title">California air quality</h2>
-              <a className={s.inlineLink} href={url("/pollution")}>
-                <span className={s.under}>Open the pollution atlas</span> <Arrow up />
-              </a>
-            </div>
-            <div className={s.airSplit}>
-              <CountyMap standalone={standalone} />
-              <div id="methods" className={s.airMethods}>
-                <span className={s.eyebrow}>Methodology</span>
-                <h3 id="methods-title">How we calculate county averages</h3>
-                <p>
-                  We weight each census tract by its population. A tract with twice as many
-                  residents contributes twice as much to the county average.
-                </p>
-                <p>
-                  CalEnviroScreen 5.0 estimates fine particle levels (PM2.5) for 2022–2024,
-                  excluding days with wildfire smoke. For pollution burden, we average each tract’s
-                  statewide percentile. A county average can hide large differences between
-                  neighborhoods.
-                </p>
-                <a className={s.inlineLink} href={url("/pollution/economics")}>
-                  <span className={s.under}>Review valuation assumptions</span> <Arrow up />
-                </a>
-              </div>
-            </div>
-            <div id="data" className={s.airData}>
-              <span className={s.eyebrow}>Data sources</span>
-              <h3>California county data</h3>
-              <span className={s.counter}>
-                {snapshot.counties.length} counties · CalEnviroScreen 5.0
-              </span>
-              <p>
-                The December 31, 2026 download includes both indicators for all 58 counties. The map
-                shows past exposure. Estimating health costs takes a separate model.
-              </p>
-              <div className={s.dataActions}>
-                <a
-                  ref={download}
-                  href={standalone ? undefined : "/coast/indicators.csv"}
-                  download="CivicIntel_County_Indicators_2026-12-31.csv"
-                  className={s.ghost}
-                >
-                  Download CSV
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 20 20"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
-                  </svg>
-                </a>
-                <a className={s.under} href={snapshot.source}>
-                  Source CSV
-                </a>
-              </div>
-              <p className={s.credits}>
-                Boundaries from{" "}
-                <a className={s.under} href="https://github.com/topojson/us-atlas">
-                  US Atlas
-                </a>{" "}
-                and{" "}
-                <a className={s.under} href="https://github.com/topojson/world-atlas">
-                  World Atlas
-                </a>
-                .
-              </p>
-            </div>
-          </section>
-        </div>
-      </main>
-      <footer id="about" className={s.footer}>
-        <div className={s.mission}>
-          <div className={s.container}>
-            <p>Making invisible systems visible.</p>
-            <a href={url("/about#approach")} className={s.inlineLink}>
-              <span className={s.under}>Explore our research methodology</span> <Arrow />
-            </a>
+            ))}
           </div>
-        </div>
-        <div className={s.container + " " + s.footLine}>
-          <span>Research and graphics by Civic Intelligence Lab</span>
-          <nav aria-label="Footer">
-            <a href={url("/coast/shoreline")} className={s.under}>
-              Shoreline map
-            </a>
-            <a href={url("/about")} className={s.under}>
-              About
-            </a>
-            <a href="#research" className={s.under}>
-              Research
-            </a>
-            <a href="#sources" className={s.under}>
-              Sources
-            </a>
-          </nav>
-        </div>
+        </section>
+      </main>
+      <footer id="about" className={a.container + " " + h.footer}>
+        <span>Research and graphics by Civic Intelligence Lab</span>
+        <nav aria-label="Footer">
+          <Link href="/#research">Research</Link>
+          <a href="#sources">Sources and methods</a>
+          <a href="#top">
+            Back to top{" "}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <path d="M10 3v14m-6-6 6 6 6-6" />
+            </svg>
+          </a>
+        </nav>
       </footer>
-      <CostComparison dialog={dialog} />
     </div>
   );
 }

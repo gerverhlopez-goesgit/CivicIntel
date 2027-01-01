@@ -29,7 +29,7 @@ export const reports = [
 ];
 export const sources = {
   project: "https://www.sfpuc.gov/construction-contracts/construction-projects/oceanbeach",
-  erosion: "https://pubs.usgs.gov/of/2007/1217/of2007-1217.pdf#page=14",
+  erosion: "https://pubs.usgs.gov/of/2007/1217/of2007-1217.pdf#page=27",
   surveys:
     "https://www.usgs.gov/data/shoreline-data-ocean-beach-san-francisco-california-2004-2021",
   levels:

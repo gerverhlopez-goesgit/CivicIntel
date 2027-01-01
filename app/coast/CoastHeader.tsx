@@ -62,7 +62,7 @@ const sections = {
     ["Project costs", "#costs"],
     ["Sea level scenarios", "#sea-level"],
     ["Sources", "#sources"],
-    ["Air quality map", "#atlas"],
+    ["Continue exploring", "#explore"],
   ],
   shoreline: [
     ["Compare all seven beaches", "#compare"],
@@ -97,7 +97,6 @@ export default function CoastHeader({ page, standalone, cameraSite }: Props) {
   const menu = useRef<HTMLDetailsElement>(null);
   const prefix = standalone ? "https://civicintel.world" : "";
   const home = page === "home" ? "" : prefix + "/";
-  const study = page === "coast" ? "" : home;
   const inLab = Object.hasOwn(labSections, page);
   const lab = [
     ["air", "Air quality", "/pollution"],
@@ -117,7 +116,7 @@ export default function CoastHeader({ page, standalone, cameraSite }: Props) {
           "Coastal cameras",
           prefix + "/coast/cameras" + (cameraSite ? "?site=" + encodeURIComponent(cameraSite) : ""),
         ],
-        ["research", "Research", study + "#research"],
+        ["research", "Research", home + "#research"],
       ];
   useEffect(() => {
     const closeOutside = (event: Event) => {

@@ -1,174 +1,100 @@
-// Original schematic illustration. Its shoreline stays fixed when projection inputs change.
-function Cypress({ x, y, k }: { x: number; y: number; k: number }) {
-  return (
-    <g transform={"translate(" + x + " " + y + ") scale(" + k + ")"}>
-      <path
-        fill="#243b36"
-        d="M-10 2Q-1-5-3-25L-19-38L-43-42L-58-57L-55-58L-40-46L-19-43L-35-66L-31-64L-12-42L-3-36L-5-53L-21-73L-15-74L-1-55L5-69L9-65L1-47L2-29L18-44L30-66L31-59L23-44L34-46L44-57L48-54L36-42L19-39L5-23Q1-6 12 2Z"
-      />
-      <path
-        fill="#1b4332"
-        d="M-81-57l6-6 11-2 7-4 12 2 6-5 14-3 26 3 9 8-12 3-18-1-10 6-22 1-11-2-9 2Z M-49-74l8-4 5-6 13-2 7-5 21-2 11 3 7-1 17 8 3 7-15 4-22-1-15 5-14-2-16 1Z M0-55l6-9 20-3 9-5 11 2 7 4 9 1 5 8-15 3-9 4-13-1-14 4-10-2Z M-30-39l5-5 14-5 9 3 1 6-17 3Z"
-      />
-      <path
-        fill="#4f7453"
-        d="M-78-59l9-6 10 1 4-5 12 3 12-3 10 3-19 2-5 4-21-1Z M-40-79l5-6 12-2 7-5 17-1 12 3 15 1 6 5-24-2-11 4-22-1-7 5Z M8-62l8-4 10-1 9-6 12 2 5 5-12-2-5 4-11 2Z"
-      />
-    </g>
-  );
-}
-export default function CoastArt() {
+import paths from "./oceanMap.json";
+import s from "./ocean.module.css";
+
+// Local equirectangular view at 37.75° N. 50 viewBox units ≈ 1 km.
+// The offshore curves are offsets from the coast, not depth observations.
+export default function CoastArt({ active }: { active: number | null }) {
   return (
     <svg
-      viewBox="0 0 800 410"
-      width="800"
-      height="410"
-      style={{ width: "100%", height: "auto" }}
+      className={s.map}
+      viewBox="0 0 560 388"
+      width="560"
+      height="388"
       role="img"
-      aria-label="Illustration of waves breaking along a sandy beach below coastal bluffs."
+      aria-label="Western San Francisco with the Pacific on the left. The north marker points west toward the ocean near Golden Gate Park. The south marker points east toward land near Sloat Boulevard."
     >
-      <rect width="800" height="410" fill="#dceef3" />
-      <circle cx="180" cy="104" r="57" fill="#efb846" />
-      <g fill="#fcf9ee">
-        <path d="M-6 84L25 81q13-15 30-9 19-10 31 0l14 5 40 5 37 2Z M218 60l40-3 8-6 15-1q14-14 36-8 20-10 42 7l17 2 8 5 46 3Z M-1 128l54-6 27 1 24-6q28-9 46 4l62 5 53 3-97 2-72-2-97 3Z" />
+      <defs>
+        <linearGradient id="pacific" x2="100%" y2="20%">
+          <stop stopColor="#bfdae6" />
+          <stop offset="1" stopColor="#e1f1f3" />
+        </linearGradient>
+        <pattern
+          id="grove"
+          patternUnits="userSpaceOnUse"
+          width="5"
+          height="5"
+          patternTransform="rotate(30)"
+        >
+          <rect width="5" height="5" fill="#cee4ce" />
+          <path d="M0 0v5" stroke="#bdd9bf" strokeWidth="2" />
+        </pattern>
+      </defs>
+      <rect width="560" height="388" fill="#eeeae0" />
+      <path d={paths.parks} fill="url(#grove)" />
+      <path d={paths.roads} stroke="#fff" strokeWidth="1.55" fill="none" />
+      <path d={paths.main} stroke="#d8d2c4" strokeWidth="4" fill="none" />
+      <path d={paths.main} stroke="#fff" strokeWidth="2.9" fill="none" />
+      <path d={paths.lakes} fill="#a9d2e2" />
+      <path d={paths.ocean} fill="url(#pacific)" />
+      <path d={paths.lines} stroke="#91bbcf" opacity=".56" strokeWidth=".9" fill="none" />
+      <path d={paths.coast} stroke="#fff" strokeWidth="4.5" fill="none" />
+      <path d={paths.coast} stroke="#769991" strokeWidth="1.15" fill="none" />
+      <g className={s.places} textAnchor="middle">
+        <text x="381" y="115" fill="#285036" stroke="#daedd9" transform="rotate(-3 381 115)">
+          Golden Gate Park
+        </text>
+        <text x="400" y="225" letterSpacing="2">
+          SUNSET
+        </text>
+        <text x="414" y="353">
+          Lake Merced
+        </text>
+        <text x="395" y="298" transform="rotate(-3 395 298)">
+          Sloat Blvd
+        </text>
+        <text x="351" y="48">
+          Lands End
+        </text>
+        <text x="133" y="212" fill="#416a7e" stroke="none" fontStyle="italic" letterSpacing="1">
+          Pacific Ocean
+        </text>
       </g>
-      <path
-        fill="none"
-        stroke="#263e47"
-        strokeLinecap="round"
-        strokeWidth="2.4"
-        d="M317 97q12-3 21 6 6-11 19-12m-4 25q8-2 14 4 5-8 13-8m-83-1q7-1 11 4 5-7 11-6"
-      />
-      <path
-        fill="#adc8ce"
-        d="M186 177l30-7 14-7 24-2 20-5 22-2 10-7 21 1 32-8 12-8 24 1 26 12 45-13 60-6 84-50 25 5 35-7 137 23v99H188Z"
-      />
-      <path
-        fill="#7c9e9e"
-        d="M331 181l24-5 18-8 28-4 12-4 36-3 40-15 25-4 44-16 23-3 20-8 96-5 109 20v74H331Z"
-      />
-      <path fill="#456c73" d="M428 180l35-6 23-8 44-6 16-4 73-6 44-17 149-9v90H456Z" />
-      <path d="M0 179h800v231H0Z" fill="#709eb7" />
-      <path fill="#347492" d="M0 184h293l-53 5 109 4 11 6 69 9-123 28-11 21-161 39 406 114H0Z" />
-      <path
-        fill="#295580"
-        d="M0 185l125 1-101 4 133 7-45 5 51 3-117 4 64 15-110 4ZM0 258l65-6 62 1-39 4 84-1-172 12Z M0 292l129-13 20 4 101-16-67 18-117 13-66 10ZM0 351l99-20 75-4 74-15-15 11-233 40Z"
-      />
-      <path
-        fill="#82bfc0"
-        d="M-10 205q42 2 120 2t173 3q30 1 35 4t-27 6q-44 7-64 4l-119 2-118 3 M-10 230l136-2 43 3 45-1q-43 10-109 12L-10 246 M-10 275q65-6 90-1l71-8 18 1 62-7-31 8-114 18-96 7 M-10 336q50-11 122-14l48-8q22 3 74-11l-15 9-145 26-84 13"
-      />
-      <path
-        fill="#f4d5a0"
-        d="M444 184Q665 193 404 222Q213 240 231 258Q249 271 395 267Q558 286 356 322Q130 353 58 410H800V177Z"
-      />
-      <path
-        fill="#c39063"
-        d="M483 194q85 6-32 26l192-16-101-13ZM293 261q148-27 275-24l21 23-192-3ZM440 317q41-20 13-31l172 5-81 57-242 19Z"
-      />
-      <path
-        fill="#8ec4bd"
-        d="M410 183q203 10-39 40-174 14-157 36 20 17 168 14 125 5 29 28-89 23-199 36L78 410H0v-32l271-67q117-20 22-24-206-6-141-43 28-15 183-32 131-18 27-23Z"
-      />
-      <path
-        fill="#f6f9eb"
-        d="M385 183q103 2 142 11-47 0-80-6Zm130 16q6 7-79 20-30-2-69 7l-45 2-55 9-11-1-19 5-21 4-19 10 7-10q15-12 155-24l31-6 57-5 17-4 26-2ZM215 254l21 8 33 5 8-2 23 2 54-1 13 3h38l30 4 12 6-14 1-27-5-44-1-42 2-34-3-26-1-19-3-16-2-13-8Zm234 30q9 10-43 21l-32 3-21 6-26 3-24 6-31 2-22 5-19 1-54 13-17 8-34 10-28 13-30 19-18 16h31q20-31 78-50l45-15 19-2 31-8 28-2 35-8 39-5 18-6 35-3 15-5q47-9 35-22Z"
-      />
-      <g fill="#fff9e8">
-        <path d="M-2 243l28-3 37 1 44-6 18 2 19-4 29-1-18 4-15 1-8 3-20-1-33 5-18-1-15 3-25-2-23 3ZM-2 306l39-9 20 1 17-5 62-9 12-4 43-1-19 2-24 7-14-2-16 4-29 3-25 9-7-2-24 6-23 1-12 5ZM-2 368l25-8 21-2 8-6 18-1 20-6 12 1 13-5 35-5 11-5 19-1 25-8 46-6-30 1-24 6-35 4-22 6-17-1-13 5-22 3-9 4-13-2-21 8-24 2-25 9Z" />
-        {Array.from({ length: 68 }, (_, i) => {
-          const y = 182 + ((i * 37) % 132);
-          const x = (i * 173) % (y < 207 ? 385 : 167);
-          return (
-            <path
-              key={i}
-              opacity={0.24 + (i % 5) * 0.12}
-              d={
-                "M" +
-                x +
-                " " +
-                y +
-                "l" +
-                (4 + ((i * 19) % 29)) +
-                " " +
-                (y < 202 ? 0 : -1 - (i % 3)) +
-                " -" +
-                ((i % 5) + 1) +
-                " 1Z"
-              }
-            />
-          );
-        })}
+      <g fill="var(--ink)" fontFamily="var(--mono)" fontSize="14" textAnchor="middle">
+        <text x="32" y="29">
+          N
+        </text>
+        <path d="M32 34L24 57L32 52L40 57Z" />
+        <path d="M32 36V52L39 56Z" fill="white" />
+        <path d="M23 355v6h50v-6" fill="none" stroke="currentColor" strokeWidth="2" />
+        <text x="48" y="349">
+          1 km
+        </text>
       </g>
-      <g fill="#ffe8a3">
-        {[80, 49, 86, 32, 68, 24, 60, 46, 20, 38, 13].map((n, i) => (
-          <rect
-            key={i}
-            x={180 - n / 2 + Math.round(Math.sin(i * 5) * 17)}
-            y={181 + i * 2.8}
-            width={n}
-            height={1.5}
-          />
-        ))}
-      </g>
-      <path fill="#97755c" d="M498 189l7-7 19-6 15-9 32-8 54-9 75 6-19 32-102 10Z" />
-      <path fill="#60816a" d="M502 184l22-12 26-10 29-10 15-3 33-12 45-8 8 12-50 25-57-2-28 10Z" />
-      <path
-        fill="#cb7749"
-        d="M537 226l22-31 6-19 52-17 22-18 60-5 50-11 51 3v248l-180-39-24-29-61-15-16-19-53-15 26-22 11-9Z"
-      />
-      <path
-        fill="#904535"
-        d="M469 259l40-34 25-2 28-29 18-11-19 41 12-4 9-17 18-6-14 27-21 22 3 16-24-2 9 18-37-8ZM602 295l42-49 10-49 55-30-20 72-31 26-7 59ZM708 343l44-69 18-92 30-17v207Z"
-      />
-      <path
-        fill="#efac67"
-        d="M553 214l21-35 16-7-1 14-13 12 4-16ZM568 250l40-45 11-28 30-11-14 40-16 10-18 35-28 12 18-26ZM664 251l26-52 18-10-11 34ZM705 251l28-77 47-20-15 30-28 14 5 11ZM517 249l18-16-10 17 24 15-30-6Z"
-      />
-      <path
-        fill="#51724a"
-        d="M534 217l20-41 47-19 27-18 92-14 80-19v52l-75 20-10-3-23 15-25 1-13-12-22 2-7-11-45 11-13 10-15 6Z"
-      />
-      <path fill="#d7a94d" d="M535 215l19-37 52-20 23-17 134-16-81 19-53 2-24 20-31 6-15 13Z" />
-      <path
-        fill="#244b38"
-        d="M610 168l24-15 22-1 15-9 42-9 28-8 31-5 18-12 10 11v45l-25 2-18 7-15-2-17 7-15-2-22 13-27-4-15-12-14 7Z"
-      />
-      <Cypress x={603} y={158} k={0.32} />
-      <Cypress x={635} y={150} k={0.52} />
-      <Cypress x={747} y={144} k={1.12} />
-      <Cypress x={798} y={150} k={0.76} />
-      <Cypress x={697} y={152} k={0.66} />
-      <path fill="#80503a" d="M345 410l125-55 68-22 28-45 79-17 34-33 85 1 36-15v186Z" />
-      <path fill="#dea05b" d="M373 410l114-58 39-1 30-55 51-1-32 27-11 21-44 44 77-29-17 52Z" />
-      <path
-        fill="#456749"
-        d="M369 410l36-28 49-17 15-22 55-8 23-38 36-17 42-9 48-40 52-2 55-16 20-20v217Z"
-      />
-      <path
-        fill="#dfb55c"
-        d="M394 410l108-53 58-28 43-37 67-36 54-11 28-18 48-6v8l-41 9-28 21-61 11-49 35-39 41-50 29-40 35Z"
-      />
-      <path fill="#254c3e" d="M501 410l59-39 37-13 21-33 49-8 23-23 24-2 21-20 41-4 24-23v165Z" />
-      <path
-        fill="#173e35"
-        d="M615 410l12-17-7-11 17-1 18-17-5-10 12 3 23-14 23-5 13-21 20 1 34-23 25 2v113Z"
-      />
-      {Array.from({ length: 41 }, (_, i) => {
-        const x = 529 + ((i * 53) % 276),
-          y = 413 - (x - 529) * 0.56 + ((i * 17) % 59);
-        return (
+      {[
+        [244, 99, -1],
+        [265, 317, 1],
+      ].map(([x, y, dir], i) => (
+        <g
+          key={i}
+          transform={`translate(${x} ${y})`}
+          className={s.pin}
+          color={i === 0 ? "var(--cobalt)" : "var(--poppy)"}
+          data-muted={active !== null && active !== i}
+        >
           <path
-            key={i}
-            fill={["#dcaa54", "#769057", "#efa652", "#6a8650"][i % 4]}
-            d={"M" + x + " " + y + "l-6 -11 7 6 1-11 1 11 8-7-6 11Z"}
+            d={`M${i === 0 ? -52 : -72} 0H0`}
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeDasharray="3 3"
           />
-        );
-      })}
-      <path
-        fill="#5b4938"
-        d="M381 313l9-5 11 1 6 6-22 1ZM421 298l6-4 5 3-4 3ZM269 361l44-10 13 11-5 4-49 1Z M172 403l19-8 17 2 6 7-34 1Z M420 236l11-3 6 4-19 2Z"
-      />
+          <circle r={active === i ? 24 : 17} fill="currentColor" opacity=".16" />
+          <g transform={`scale(${dir} 1)`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M0 0H37M28-9L37 0L28 9" stroke="white" strokeWidth="8" />
+            <path d="M0 0H37M28-9L37 0L28 9" stroke="currentColor" strokeWidth="4" />
+          </g>
+          <circle r="8" fill="currentColor" stroke="white" strokeWidth="3" />
+        </g>
+      ))}
     </svg>
   );
 }
