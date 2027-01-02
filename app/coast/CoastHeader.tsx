@@ -8,7 +8,7 @@ import s from "./coastHeader.module.css";
 const labSections = {
   about: [
     ["Mission", "#mission"],
-    ["Team", "#team"],
+    ["Founder", "#team"],
     ["Research process", "#approach"],
     ["Principles", "#principles"],
     ["Projects", "#work"],
