@@ -1,0 +1,8 @@
+near,utm10_northing_m,paired_ground_fits,median_inland_m,p25_m,p75_m,note
+Balboa Street,4180973,50,7.99,6.74,8.68,Two snapshots only.
+Fulton Street,4180556,50,26.42,24.38,28.48,Two snapshots only.
+Lincoln Way,4179743,49,22.84,21.56,23.94,Not enough shared rows in threshold test.
+Judah Street,4179331,50,-15.35,-15.65,-15.1,Two snapshots only.
+Noriega Street,4178505,49,8.1,7.29,8.41,Two snapshots only.
+Taraval Street,4177268,50,1.08,0.76,1.31,Direction changes in threshold test.
+Sloat Boulevard,4176580,0,,,,Withheld. No ground fits on the later contour.

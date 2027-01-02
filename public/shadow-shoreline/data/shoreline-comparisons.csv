@@ -1,0 +1,43 @@
+section,start,end,measure,pairs,inland_m,p25_m,p75_m,qualification
+Balboa Street,1900,1929,mapped HWL,50,-34.97,-36.87,-33.07,
+Balboa Street,1929,1952,mapped HWL,50,31.19,30.87,31.5,Small relative to map uncertainty.
+Balboa Street,1900,1952,mapped HWL,50,-4.02,-6.16,-1.62,Small relative to map uncertainty.
+Balboa Street,1998,2010,regional MHW 1.46 m NAVD88,0,,,,No 1998 line at this section.
+Balboa Street,2010,2016,regional MHW 1.46 m NAVD88,50,4.65,3.15,5.71,Direction changes in the height test.
+Balboa Street,1998,2016,regional MHW 1.46 m NAVD88,0,,,,No 1998 line at this section.
+Fulton Street,1900,1929,mapped HWL,50,-21.17,-21.49,-20.74,Small relative to map uncertainty.
+Fulton Street,1929,1952,mapped HWL,50,19.14,18.17,20.0,Small relative to map uncertainty.
+Fulton Street,1900,1952,mapped HWL,50,-2.03,-3.32,-0.73,Small relative to map uncertainty.
+Fulton Street,1998,2010,regional MHW 1.46 m NAVD88,50,-110.0,-110.36,-109.41,
+Fulton Street,2010,2016,regional MHW 1.46 m NAVD88,50,22.95,20.58,25.0,
+Fulton Street,1998,2016,regional MHW 1.46 m NAVD88,50,-87.08,-88.76,-85.48,
+Lincoln Way,1900,1929,mapped HWL,50,-35.24,-37.19,-32.22,
+Lincoln Way,1929,1952,mapped HWL,50,-21.48,-21.83,-21.13,Small relative to map uncertainty.
+Lincoln Way,1900,1952,mapped HWL,50,-56.72,-58.32,-54.05,
+Lincoln Way,1998,2010,regional MHW 1.46 m NAVD88,1,,,,Too few supported crossings at this height.
+Lincoln Way,2010,2016,regional MHW 1.46 m NAVD88,1,,,,Too few supported crossings at this height.
+Lincoln Way,1998,2016,regional MHW 1.46 m NAVD88,50,-38.79,-40.02,-37.76,
+Judah Street,1900,1929,mapped HWL,50,-39.34,-39.46,-38.95,
+Judah Street,1929,1952,mapped HWL,50,16.05,14.48,17.4,Small relative to map uncertainty.
+Judah Street,1900,1952,mapped HWL,50,-23.3,-24.47,-22.06,Small relative to map uncertainty.
+Judah Street,1998,2010,regional MHW 1.46 m NAVD88,50,-29.7,-30.34,-28.14,
+Judah Street,2010,2016,regional MHW 1.46 m NAVD88,50,-16.15,-16.76,-15.85,
+Judah Street,1998,2016,regional MHW 1.46 m NAVD88,50,-45.69,-46.4,-44.72,
+Noriega Street,1900,1929,mapped HWL,50,-66.04,-66.63,-66.03,
+Noriega Street,1929,1952,mapped HWL,50,21.03,19.9,22.12,Small relative to map uncertainty.
+Noriega Street,1900,1952,mapped HWL,50,-44.99,-46.14,-44.51,
+Noriega Street,1998,2010,regional MHW 1.46 m NAVD88,50,3.56,1.91,5.31,Direction changes in the height test.
+Noriega Street,2010,2016,regional MHW 1.46 m NAVD88,50,9.24,8.26,9.86,
+Noriega Street,1998,2016,regional MHW 1.46 m NAVD88,50,12.79,11.62,13.72,
+Taraval Street,1899,1929,mapped HWL,50,-59.22,-61.63,-56.15,
+Taraval Street,1929,1946,mapped HWL,50,10.98,8.08,13.5,Small relative to map uncertainty.
+Taraval Street,1899,1946,mapped HWL,50,-48.11,-48.19,-48.04,
+Taraval Street,1998,2010,regional MHW 1.46 m NAVD88,50,-10.79,-11.57,-9.14,
+Taraval Street,2010,2016,regional MHW 1.46 m NAVD88,50,0.87,0.47,1.18,Direction changes in the height test.
+Taraval Street,1998,2016,regional MHW 1.46 m NAVD88,50,-9.94,-10.51,-8.48,
+Sloat Boulevard,1899,1929,mapped HWL,48,-108.02,-108.45,-107.19,
+Sloat Boulevard,1929,1946,mapped HWL,50,32.94,32.75,33.06,
+Sloat Boulevard,1899,1946,mapped HWL,48,-75.2,-75.63,-74.12,
+Sloat Boulevard,1998,2010,regional MHW 1.46 m NAVD88,50,-8.9,-10.54,-6.72,
+Sloat Boulevard,2010,2016,regional MHW 1.46 m NAVD88,0,,,,The 2016 ground check failed here.
+Sloat Boulevard,1998,2016,regional MHW 1.46 m NAVD88,0,,,,The 2016 ground check failed here.

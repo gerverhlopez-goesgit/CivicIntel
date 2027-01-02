@@ -1,0 +1,68 @@
+a.entry {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 24px 12px 12px;
+  background: white;
+  color: #111827;
+  text-decoration: none;
+  border: 1px solid #e4e4e0;
+  border-radius: 10px;
+}
+.entry:is(:hover, :focus-visible) {
+  border-color: #889dc7;
+}
+.aerial {
+  align-self: stretch;
+  min-height: 76px;
+  background: #e4e4e0 url("/shadow-shoreline/photos/2024-Sloat.jpg") center / cover;
+  border-radius: 6px;
+}
+.copy {
+  display: grid;
+  gap: 4px;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: #4b5563;
+}
+.copy strong {
+  font-size: 1.22rem;
+  color: #111827;
+  letter-spacing: -0.025em;
+}
+.action {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 620;
+  font-size: 0.93rem;
+  color: #1e3a8a;
+}
+.entry:is(:hover, :focus-visible) .action {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  a.entry {
+    grid-template-columns: minmax(62px, 19%) 1fr;
+    padding: 12px;
+    gap: 10px 14px;
+  }
+  .aerial {
+    grid-row: 1 / span 2;
+    background-position: 45% center;
+  }
+  .action {
+    grid-column: 2;
+  }
+  .copy strong {
+    font-size: 1.09rem;
+    line-height: 1.2;
+  }
+  .copy,
+  .action {
+    font-size: 0.875rem;
+  }
+}

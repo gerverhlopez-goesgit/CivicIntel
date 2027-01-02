@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import BeachPreview from "./BeachPreview";
 import CoastHeader from "./CoastHeader";
+import ShadowLink from "./ShadowLink";
 import CoastalCosts from "./CoastalCosts";
 import CostComparison from "./CostComparison";
 import CountyMap from "./CountyMap";
@@ -156,6 +157,7 @@ export default function CoastHome() {
             <Spending />
             <SeaLevel />
           </div>
+          <ShadowLink />
           <details id="coastal-costs" className={s.drawer}>
             <summary>
               Who pays when the shoreline moves?

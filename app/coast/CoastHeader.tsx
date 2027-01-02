@@ -100,7 +100,7 @@ const sections = {
 
 type Page = keyof typeof sections;
 type Props = { page: Page; standalone: boolean; cameraSite?: string };
-type Destination = { page: Page; name: string; path: string; short?: string; hint?: string };
+type Destination = { page: Page | "shadow"; name: string; path: string; short?: string; hint?: string };
 const coast: Destination[] = [
   {
     page: "coast",
@@ -158,8 +158,18 @@ const research: Destination[] = [
   { page: "investigations", name: "Proposed investigations", path: "/investigations" },
   { page: "about", name: "Research process", path: "/about#approach" },
 ];
+// The full-screen study has its own six-view toolbar.
+const coastMenu: Destination[] = [
+  ...coast,
+  {
+    page: "shadow",
+    name: "The Shadow Shoreline",
+    path: "/coast/shadow-shoreline",
+    hint: "Compare adaptation options at Ocean Beach",
+  },
+];
 const navigation = [
-  { name: "California Coast", items: coast },
+  { name: "California Coast", items: coastMenu },
   { name: "Pollution", items: pollution },
   { name: "Sugar Policy", path: "/projects/sugar-power", pages: ["sugar", "sugarNet"] },
   { name: "Homelessness", path: "/projects/homelessness", pages: ["housing", "housingNet"] },
@@ -376,7 +386,7 @@ export default function CoastHeader({ page, standalone, cameraSite }: Props) {
             }
             const expanded = open === entry.name;
             const active =
-              (entry.items === coast && page === "home") ||
+              (entry.items === coastMenu && page === "home") ||
               entry.items.some((item) => item.page === page && !item.path.includes("#"));
             return (
               <div key={entry.name} className={s.group}>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CoastStudy from "./CoastStudy";
 import CoastHeader from "./CoastHeader";
+import ShadowLink from "./ShadowLink";
 import { SeaLevel, Spending } from "./CoastCharts";
 import { Arrow, Chevron } from "./Graphics";
 import { reports, sources } from "./coastData";
@@ -155,6 +156,7 @@ export default function CivicAtlas() {
             <Spending />
             <SeaLevel />
           </div>
+          <ShadowLink />
         </section>
         <Methods />
         <section id="explore" aria-labelledby="explore-title" className={s.explore}>
