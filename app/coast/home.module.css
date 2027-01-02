@@ -426,6 +426,11 @@
   font: 500 0.73rem/1.4 var(--mono);
   color: var(--secondary);
 }
+.home .axis {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
 .y {
   right: calc(100% + 9px);
   white-space: nowrap;
@@ -655,7 +660,9 @@
 }
 .readout strong {
   font: 500 clamp(2.3rem, 3.6vw, 3.25rem) / 1.1 var(--mono);
-  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
   color: var(--ink);
 }
 .airContent p {
@@ -986,7 +993,14 @@
   }
 }
 
-/* Homepage hero spacing */
+/* Keep the featured model below both hero columns. */
+.hero {
+  row-gap: clamp(20px, 2.3vw, 32px);
+}
+.home .hero > a {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
 .hero + .module {
   margin-top: clamp(48px, 5vw, 72px);
 }

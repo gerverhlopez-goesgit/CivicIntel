@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
 a.entry {
   margin-top: 16px;
   display: grid;
@@ -40,9 +47,45 @@ a.entry {
   font-size: 0.93rem;
   color: #1e3a8a;
 }
-.entry:is(:hover, :focus-visible) .action {
+.entry:not(.featured):is(:hover, :focus-visible) .action {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.featured .aerial {
+  box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.08);
+}
+.eyebrow {
+  font: 500 11px/1.4 "JetBrains Mono", var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #4b5563;
+}
+.featured .copy strong {
+  line-height: 1.25;
+}
+.featured .summary {
+  text-wrap: pretty;
+}
+.featured .action {
+  justify-self: start;
+  padding: 9px 15px;
+  line-height: 1.4;
+  border: 1px solid rgba(30, 58, 138, 0.24);
+  border-radius: 999px;
+  transition: background-color 160ms, border-color 160ms;
+}
+.featured:is(:hover, :focus-visible) .action {
+  border-color: rgba(30, 58, 138, 0.5);
+  background-color: #f1f5ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .featured .action svg {
+    transition: transform 170ms ease-out;
+  }
+  .featured:is(:hover, :focus-visible) .action svg {
+    transform: translateX(3px);
+  }
 }
 @media (max-width: 760px) {
   a.entry {
@@ -64,5 +107,34 @@ a.entry {
   .copy,
   .action {
     font-size: 0.875rem;
+  }
+}
+@media (max-width: 520px) {
+  .featured .copy {
+    display: contents;
+  }
+  .featured .aerial {
+    min-height: 0;
+  }
+  .featured .eyebrow {
+    align-self: end;
+  }
+  .featured .copy strong {
+    align-self: start;
+  }
+  .featured .summary,
+  .featured .action {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 380px) {
+  .featured .eyebrow {
+    grid-column: 1 / -1;
+  }
+  .featured .aerial {
+    grid-row: 2 / 4;
+  }
+  .featured .summary {
+    grid-column: 2;
   }
 }

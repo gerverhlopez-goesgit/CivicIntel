@@ -36,7 +36,7 @@ const projects = [
     tag: "Political economy",
     title: "The Politics of Sugar",
     text: "Who benefits from U.S. sugar policy, and who pays more?",
-    action: "Read study",
+    action: "Explore sugar policy",
     url: "/projects/sugar-power",
   },
   {
@@ -44,7 +44,7 @@ const projects = [
     tag: "Institutions",
     title: "The Homelessness System",
     text: "Follow Alameda County funding to service providers.",
-    action: "Read study",
+    action: "Trace the funding",
     url: "/projects/homelessness",
   },
 ];
@@ -144,6 +144,7 @@ export default function CoastHome() {
             </div>
           </div>
           <BeachPreview i={beach} set={setBeach} />
+          <ShadowLink featured />
         </section>
         <section id="ocean-beach" className={s.module}>
           <div className={s.eyebrow}>San Francisco · Infrastructure</div>
@@ -157,7 +158,6 @@ export default function CoastHome() {
             <Spending />
             <SeaLevel />
           </div>
-          <ShadowLink />
           <details id="coastal-costs" className={s.drawer}>
             <summary>
               Who pays when the shoreline moves?
